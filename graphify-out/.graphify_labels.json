@@ -2,15 +2,16 @@
   "0": "HomePage.astro",
   "1": "Header.astro",
   "2": "package.json",
-  "3": "scripts",
+  "3": "dependencies",
   "4": "tsconfig.json",
   "5": "world.ts",
   "6": "ui.ts",
   "7": "CLAUDE.md",
   "8": "3. Requisitos funcionais",
   "9": "Bryan Dietrich Bernhardt — Full Stack Developer",
-  "10": "progress.ts",
+  "10": "Spec: logos 3D das habilidades",
   "11": "createEngine",
   "12": "Tarefas: redesign gamificado",
-  "13": "Design: redesign gamificado"
+  "13": "Design: redesign gamificado",
+  "14": "BaseHead.astro"
 }

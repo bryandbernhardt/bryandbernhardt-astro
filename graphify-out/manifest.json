@@ -66,9 +66,9 @@
     "semantic_hash": "1d3613ac08bdda17e2b82251613dbc21"
   },
   "src/components/HomePage.astro": {
-    "mtime": 1797088487.8937032,
-    "seen": 1797089232.0250437,
-    "ast_hash": "fda5ee348060ac11546abe4ae1ef90cc",
+    "mtime": 1797090296.1048489,
+    "seen": 1797090466.448894,
+    "ast_hash": "c17dd7ebbc8ce5208ab25b19864e5854",
     "semantic_hash": ""
   },
   "src/lib/game/progress.test.ts": {
@@ -90,21 +90,21 @@
     "semantic_hash": ""
   },
   "src/lib/siteContent.ts": {
-    "mtime": 1797088291.2882335,
-    "seen": 1797089232.0250478,
-    "ast_hash": "d818a8df02ec4bba0b921a49a414a5d0",
+    "mtime": 1797090275.8840036,
+    "seen": 1797090466.4489014,
+    "ast_hash": "a1c031f50a3b6ba4975c63e77fff1ac1",
     "semantic_hash": ""
   },
   "src/lib/three/engine.ts": {
-    "mtime": 1797088388.6106217,
-    "seen": 1797089232.0250483,
-    "ast_hash": "1e39cd13106829f41253df5dd3a9cffd",
+    "mtime": 1797090404.8552547,
+    "seen": 1797090466.4489021,
+    "ast_hash": "45291a21f9c84968401f1c82d3e9ec5d",
     "semantic_hash": ""
   },
   "src/lib/three/world.ts": {
-    "mtime": 1797088487.8932605,
-    "seen": 1797089232.025049,
-    "ast_hash": "4c457926b5b80395cbdb81086fa1dc4f",
+    "mtime": 1797090404.8530471,
+    "seen": 1797090466.4489028,
+    "ast_hash": "bba222b09984279f800641017beeac0c",
     "semantic_hash": ""
   },
   "src/pages/es/index.astro": {
@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "specs/requirements.md": {
-    "mtime": 1797087043.3401217,
-    "seen": 1797089232.02506,
-    "ast_hash": "6b1d9310f27fe768f18cfed60e7788b4",
+    "mtime": 1797090465.9833865,
+    "seen": 1797090466.4489172,
+    "ast_hash": "5886a9b161ab67c12993f99c6fd1e4d8",
     "semantic_hash": ""
   },
   "specs/tasks.md": {
@@ -177,6 +177,30 @@
     "mtime": 1790520012.1040013,
     "seen": 1797089232.0250611,
     "ast_hash": "ae48885b0d08b1ebbab0b891ce94eef2",
+    "semantic_hash": ""
+  },
+  "src/lib/logos.test.ts": {
+    "mtime": 1797090275.6867554,
+    "seen": 1797090466.448899,
+    "ast_hash": "817630a249a81cdfd16f5a0d1cd99549",
+    "semantic_hash": ""
+  },
+  "src/lib/logos.ts": {
+    "mtime": 1797090275.883764,
+    "seen": 1797090466.4489005,
+    "ast_hash": "eb58edd759e9f7688f0e271281cb3f4f",
+    "semantic_hash": ""
+  },
+  "specs/logos-3d.md": {
+    "mtime": 1797090465.9817243,
+    "seen": 1797090466.4489145,
+    "ast_hash": "76c9b26c9f32c6df5e6d3caadb5a493f",
+    "semantic_hash": ""
+  },
+  "specs/prototypes/logos.html": {
+    "mtime": 1797090166.6074028,
+    "seen": 1797090466.4489162,
+    "ast_hash": "e11fb23faa5eabb148700b4dc0415773",
     "semantic_hash": ""
   }
 }
