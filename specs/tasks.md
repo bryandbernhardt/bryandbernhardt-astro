@@ -12,27 +12,27 @@ Cada tarefa termina com `pnpm run check` e `pnpm run build` sem erros e com `gra
   *Pronto quando:* o número está registrado em `design.md`. Acima de 200 KB, paro e apresento as opções.
 - [x] **T2. Identidade visual** (design §1)
   Tokens em `global.css`, fontes servidas pelo projeto, botões, cartões e chips.
-- [ ] **T3. Aplicar a identidade** em Header, HomePage, Footer e 404 (RF7)
+- [x] **T3. Aplicar a identidade** em Header, HomePage, Footer e 404 (RF7)
   *Pronto quando:* o site novo funciona sem 3D, em claro e escuro, nos três idiomas.
 
 ## Fase 2: jogo sem 3D
 
-- [ ] **T4. Progresso e conquistas** (RF5, RF6)
+- [x] **T4. Progresso e conquistas** (RF5, RF6)
   `lib/game/progress.ts` com testes, barra no HUD, avisos, lista e botão de zerar.
   *Pronto quando:* dá para chegar a 100% sem WebGL.
-- [ ] **T5. Textos novos** em en, pt e es (RF7)
+- [x] **T5. Textos novos** em en, pt e es (RF7)
 
 ## Fase 3: 3D
 
-- [ ] **T6. Motor** (RF1, RF4, RNF3, RNF4)
+- [x] **T6. Motor** (RF1, RF4, RNF3, RNF4)
   Renderer único, vistas, carregamento depois do conteúdo, pausa, fallbacks e botão de desligar.
-- [ ] **T7. Hero da Oficina** (RF2)
+- [x] **T7. Hero da Oficina** (RF2)
   Mesa, monitor, servidor, celular, cubos, arrasto e o segredo (caneca).
-- [ ] **T8. Inventário de tecnologias** (RF2)
+- [x] **T8. Inventário de tecnologias** (RF2)
   Um cubo por item de `stackHighlights`, reagindo ao clique.
-- [ ] **T9. Projetos e contato** (RF2)
+- [x] **T9. Projetos e contato** (RF2)
   Caminhão (OK Automotive), celular com mapa (Minha Visita) e envelope.
-- [ ] **T10. Versão de celular** (RF8)
+- [x] **T10. Versão de celular** (RF8)
 
 ## Fase 4: aceite
 

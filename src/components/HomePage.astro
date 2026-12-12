@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ACHIEVEMENTS } from '../lib/game/progress';
 import { siteContent, type Locale } from '../lib/siteContent';
 
 interface Props {
@@ -12,6 +13,9 @@ const pageTitle = content.meta.title;
 const pageDescription = content.meta.description;
 const stackHighlights = content.stackHighlights;
 const projects = content.projects.items;
+const text = content.game;
+const role = pageTitle.split('— ')[1];
+const achievements = ACHIEVEMENTS.map((id) => ({ id, ...text.achievements[id] }));
 const ids = {
   en: { about: 'about', projects: 'projects', contact: 'contact' },
   pt: { about: 'sobre', projects: 'projetos', contact: 'contato' },
@@ -20,304 +24,179 @@ const ids = {
 const currentIds = ids[lang];
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} lang={lang}>
-  <section class="hero-section flex items-center pt-8 pb-12 sm:pt-12 sm:pb-16" aria-labelledby="hero-title">
-    <div class="mx-auto w-full max-w-[68rem] px-4 sm:px-8 flex flex-col items-start gap-4">
-      <div class="inline-flex items-center gap-2 px-3 py-1 text-xs font-medium text-zinc-700 dark:text-slate-300 bg-white dark:bg-[#111726] border border-zinc-200 dark:border-slate-800 rounded-full shadow-sm" role="status">
-        <span class="relative flex h-2 w-2 items-center justify-center" aria-hidden="true">
-          <span class="h-2 w-2 rounded-full bg-green-600 dark:bg-green-500"></span>
-        </span>
-        <span>{content.status}</span>
+<BaseLayout title={pageTitle} description={pageDescription} lang={lang} game>
+  <section class="hero-section wrap grid items-center gap-6 py-8 md:grid-cols-[1.05fr_.95fr]" aria-labelledby="hero-title">
+    <div class="flex flex-col items-start gap-3">
+      <p class="pill"><span class="h-2 w-2 rounded-full bg-ok" aria-hidden="true"></span>{content.status}</p>
+      <h1 id="hero-title" class="text-4xl font-bold sm:text-5xl">Bryan Dietrich Bernhardt</h1>
+      <p class="font-display text-xl font-semibold text-primary sm:text-2xl">{role}</p>
+      <p class="max-w-2xl">{content.about.description}</p>
+      <div class="mt-2 flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
+        <a href={`#${currentIds.contact}`} class="btn btn-primary">{content.cta.contact} <span aria-hidden="true">&rarr;</span></a>
+        <a href={`#${currentIds.projects}`} class="btn">{content.cta.projects}</a>
       </div>
+    </div>
 
-      <div class="flex flex-col gap-1">
-        <h1 id="hero-title" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.15] text-zinc-900 dark:text-slate-50">
-          Bryan Dietrich Bernhardt
-        </h1>
-        <p class="text-xl sm:text-2xl font-semibold tracking-tight text-sky-900 dark:text-sky-200 leading-snug">
-          Full Stack Developer
-        </p>
-      </div>
-
-      <p class="max-w-2xl text-base text-zinc-800 dark:text-slate-200 leading-relaxed">
-        {content.about.description}
-      </p>
-
-      <div class="mt-2 flex flex-col sm:flex-row w-full sm:w-auto gap-3 sm:gap-4">
-        <a
-          href={`#${currentIds.contact}`}
-          class="group inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-md bg-sky-600 dark:bg-sky-400 px-6 text-sm font-semibold text-white dark:text-[#090d16] border border-sky-600 dark:border-sky-400 shadow-sm transition-all hover:bg-sky-700 dark:hover:bg-sky-300 hover:border-sky-700 dark:hover:border-sky-300 active:scale-[0.98]"
-        >
-          <span>{content.cta.contact}</span>
-          <span class="transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
-        </a>
-        <a
-          href={`#${currentIds.projects}`}
-          class="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-md bg-white dark:bg-[#111726] px-6 text-sm font-semibold text-zinc-900 dark:text-slate-50 border border-zinc-200 dark:border-slate-800 shadow-sm transition-all hover:bg-zinc-100 dark:hover:bg-[#1e283d] hover:border-zinc-300 dark:hover:border-slate-700 active:scale-[0.98]"
-        >
-          <span>{content.cta.projects}</span>
-        </a>
-      </div>
+    <div class="stage">
+      <canvas data-view="hero" tabindex="0" role="group" aria-label={text.sceneLabel}></canvas>
+      <button type="button" id="say-hello" class="js-only stage-flat" aria-label={text.hello}>&lt;/&gt;</button>
+      <button type="button" id="find-secret" class="js-only stage-secret tool">{text.findSecret}</button>
+      <p class="stage-hint" aria-hidden="true">{text.dragHint}</p>
     </div>
   </section>
 
-  <section id={currentIds.about} class="py-12 sm:py-16 border-t border-zinc-200 dark:border-slate-800" aria-labelledby="about-title">
-    <div class="mx-auto w-full max-w-[68rem] px-4 sm:px-8">
-      <div class="mb-6">
-        <h2 id="about-title" class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-slate-50 mb-1">{content.about.title}</h2>
-        <p class="text-base text-zinc-800 dark:text-slate-200">
-          {content.about.subtitle}
-        </p>
-      </div>
-
-      <div class="flex flex-col gap-6 rounded-xl border border-zinc-200 dark:border-slate-800 bg-white dark:bg-[#111726] p-6 shadow-sm transition-all hover:border-zinc-300 dark:hover:border-slate-700 hover:shadow-md">
-        <p class="max-w-3xl text-base text-zinc-800 dark:text-slate-200 leading-relaxed">
-          {content.about.description}
-        </p>
-
-        <div class="flex flex-col gap-3">
-          <h3 class="text-sm font-semibold uppercase tracking-wider text-zinc-950 dark:text-slate-50">{content.about.technologiesTitle}</h3>
-          <ul class="flex flex-wrap gap-2 list-none" role="list">
-            {
-              stackHighlights.map((tech) => (
-                <li>
-                  <span class="inline-flex items-center gap-1 rounded-md border border-zinc-200 dark:border-slate-800 bg-zinc-100 dark:bg-[#182032] px-3 py-1 font-mono text-xs font-medium text-zinc-600 dark:text-slate-400 transition-colors hover:border-sky-600 dark:hover:border-sky-400 hover:text-zinc-950 dark:hover:text-slate-50">
-                    {tech}
-                  </span>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id={currentIds.projects} class="py-12 sm:py-16 border-t border-zinc-200 dark:border-slate-800" aria-labelledby="projects-title">
-    <div class="mx-auto w-full max-w-[68rem] px-4 sm:px-8">
-      <div class="mb-6">
-        <h2 id="projects-title" class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-slate-50 mb-1">{content.projects.title}</h2>
-        <p class="text-base text-zinc-800 dark:text-slate-200">
-          {content.projects.subtitle}
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <section id={currentIds.about} class="wrap pt-12" aria-labelledby="about-title">
+    <h2 id="about-title" class="text-3xl font-bold">{content.about.title}</h2>
+    <p class="mt-1 mb-5 text-muted">{content.about.subtitle}</p>
+    <div class="card flex flex-col gap-5">
+      <p class="max-w-3xl">{content.about.description}</p>
+      <h3 class="text-lg font-bold">{text.inventory}</h3>
+      <ul class="grid grid-cols-[repeat(auto-fill,minmax(104px,1fr))] gap-3">
         {
-          projects.map((project, index) => (
-            <article
-              id={`project-card-${index}`}
-              data-expanded="false"
-              class="project-card flex flex-col gap-3 rounded-xl border border-zinc-200 dark:border-slate-800 bg-white dark:bg-[#111726] p-6 shadow-sm transition-all hover:border-zinc-300 dark:hover:border-slate-700 hover:shadow-md"
-            >
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-300">{content.projects.role}</span>
-                <span class="font-mono text-xs text-zinc-600 dark:text-slate-300" aria-label={content.projects.yearLabel}>2026</span>
-              </div>
-              <h3 class="text-lg font-bold text-zinc-950 dark:text-slate-50">{project.title}</h3>
-              <p class="project-description text-sm text-zinc-700 dark:text-slate-300 leading-relaxed flex-1">
-                {project.description}
-              </p>
-
-              <button
-                type="button"
-                class="toggle-expand-btn self-start text-xs font-medium text-zinc-700 dark:text-slate-300 transition-colors hover:text-sky-700 dark:hover:text-sky-300 focus:outline-none cursor-pointer"
-              >
-                <span class="btn-text">{content.projects.more}</span>
+          stackHighlights.map((tech) => (
+            <li>
+              <button type="button" class="item" data-tech={tech}>
+                <canvas data-view="item" data-name={tech} aria-hidden="true" />
+                {tech}
               </button>
-
-              <div class="mt-2 flex flex-wrap gap-2">
-                {project.techs.map((tech) => (
-                  <span class="inline-flex items-center gap-1 rounded-md border border-zinc-200 dark:border-slate-800 bg-zinc-100 dark:bg-[#182032] px-3 py-1 font-mono text-xs font-medium text-zinc-700 dark:text-slate-300 transition-colors hover:border-sky-600 dark:hover:border-sky-400 hover:text-zinc-950 dark:hover:text-slate-50">{tech}</span>
-                ))}
-              </div>
-              <div class="mt-2 pt-3 border-t border-zinc-200 dark:border-slate-800">
-                <a
-                  href={`#${currentIds.contact}`}
-                  class="group inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold text-sky-700 dark:text-sky-300 transition-all hover:text-sky-800 dark:hover:text-sky-200"
-                  aria-label={content.projects.details}
-                >
-                  <span>{content.projects.details}</span>
-                  <span class="arrow-icon arrow-icon--right" aria-hidden="true">
-                    <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                      <path d="M3.75 10h9.5M11.75 6.25 16.25 10l-4.5 3.75" />
-                    </svg>
-                  </span>
-                </a>
-              </div>
-            </article>
+            </li>
           ))
         }
-      </div>
+      </ul>
     </div>
   </section>
 
-  <section id={currentIds.contact} class="py-12 sm:py-16 border-t border-zinc-200 dark:border-slate-800" aria-labelledby="contact-title">
-    <div class="mx-auto w-full max-w-[68rem] px-4 sm:px-8">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 rounded-xl border border-zinc-200 dark:border-slate-800 bg-white dark:bg-[#111726] p-6 shadow-sm">
-        <div>
-          <h2 id="contact-title" class="text-xl font-bold text-zinc-950 dark:text-slate-50 mb-1">{content.contact.title}</h2>
-          <p class="max-w-xl text-base text-zinc-700 dark:text-slate-300">
-            {content.contact.description}
-          </p>
-        </div>
-
-        <div class="flex flex-col sm:flex-row w-full md:w-auto gap-3">
-          <a
-            href="mailto:contato@bryandbernhardt.com"
-            class="group inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-md bg-sky-600 dark:bg-sky-400 px-6 text-sm font-semibold text-white dark:text-[#090d16] border border-sky-600 dark:border-sky-400 shadow-sm transition-all hover:bg-sky-700 dark:hover:bg-sky-300 hover:border-sky-700 dark:hover:border-sky-300 active:scale-[0.98]"
-            aria-label="Send email to Bryan Dietrich Bernhardt"
-          >
-            <span>{content.contact.email}</span>
-            <span class="arrow-icon arrow-icon--right" aria-hidden="true">
-              <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                <path d="M3.75 10h9.5M11.75 6.25 16.25 10l-4.5 3.75" />
-              </svg>
-            </span>
-          </a>
-          <a
-            href="https://linkedin.com/in/bryandbernhardt"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-md bg-white dark:bg-[#111726] px-6 text-sm font-semibold text-zinc-900 dark:text-slate-50 border border-zinc-200 dark:border-slate-800 shadow-sm transition-all hover:bg-zinc-100 dark:hover:bg-[#1e283d] hover:border-zinc-300 dark:hover:border-slate-700 active:scale-[0.98]"
-            aria-label="Connect on Bryan Dietrich Bernhardt LinkedIn (opens in a new tab)"
-          >
-            <span>{content.contact.linkedin}</span>
-            <span class="arrow-icon arrow-icon--diag" aria-hidden="true">
-              <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                <path d="M5 15 15 5M8.5 5H15v6.5" />
-              </svg>
-            </span>
-          </a>
-        </div>
-      </div>
+  <section id={currentIds.projects} class="wrap pt-12" aria-labelledby="projects-title">
+    <h2 id="projects-title" class="text-3xl font-bold">{content.projects.title}</h2>
+    <p class="mt-1 mb-5 text-muted">{content.projects.subtitle}</p>
+    <div class="grid grid-cols-1 items-start gap-6 md:grid-cols-2">
+      {
+        projects.map((project, index) => (
+          <article class="project-card card flex flex-col items-start gap-3" data-expanded="false">
+            <canvas class="quest-canvas" data-view="quest" data-index={index} aria-hidden="true" />
+            <p class="flex w-full justify-between gap-2 font-mono text-xs font-bold text-primary">
+              <span>{text.mission} {index + 1} · {content.projects.role}</span>
+              <span aria-label={content.projects.yearLabel}>2026</span>
+            </p>
+            <h3 class="text-lg font-bold">{project.title}</h3>
+            <p class="desc text-sm">{project.description}</p>
+            <button type="button" class="js-only toggle-expand tool" aria-expanded="false" data-more={content.projects.more} data-less={content.projects.less}>
+              {content.projects.more}
+            </button>
+            <div class="flex flex-wrap gap-1.5">
+              {project.techs.map((tech) => <span class="chip">{tech}</span>)}
+            </div>
+            <a href={`#${currentIds.contact}`} class="details group inline-flex min-h-[44px] items-center gap-1 font-display font-bold text-primary">
+              {content.projects.details}
+              <span class="arrow-icon arrow-icon--right" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M3.75 10h9.5M11.75 6.25 16.25 10l-4.5 3.75" /></svg></span>
+            </a>
+          </article>
+        ))
+      }
     </div>
   </section>
+
+  <section id={currentIds.contact} class="wrap pt-12" aria-labelledby="contact-title">
+    <div class="contact-card card grid items-center gap-5 md:grid-cols-[1fr_200px]">
+      <div>
+        <h2 id="contact-title" class="text-2xl font-bold">{content.contact.title}</h2>
+        <p class="mt-1 max-w-xl text-muted">{content.contact.description}</p>
+        <div class="mt-5 flex flex-col gap-4 sm:flex-row">
+          <a href="mailto:contato@bryandbernhardt.com" class="btn btn-primary">{content.contact.email}</a>
+          <a href="https://linkedin.com/in/bryandbernhardt" target="_blank" rel="noopener noreferrer" class="btn" aria-label={content.footer.linkedinAria}>
+            {content.contact.linkedin}
+            <span class="arrow-icon arrow-icon--diag" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M5 15 15 5M8.5 5H15v6.5" /></svg></span>
+          </a>
+        </div>
+        <p class="mt-4 font-mono text-xs text-muted">contato@bryandbernhardt.com</p>
+      </div>
+      <canvas class="prize-canvas" data-view="prize" aria-hidden="true"></canvas>
+    </div>
+  </section>
+
+  <section class="js-only wrap pt-12" aria-labelledby="achievements-title">
+    <h2 id="achievements-title" class="text-3xl font-bold">{text.achievementsTitle}</h2>
+    <p class="mt-1 mb-5 text-muted">{text.achievementsSubtitle}</p>
+    <ul class="grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-3">
+      {
+        achievements.map((item) => (
+          <li class="achievement" data-id={item.id} data-hint={item.hint} data-earned={text.earned}>
+            <b>{item.title}</b>
+            <small>{item.hint}</small>
+          </li>
+        ))
+      }
+    </ul>
+    <button type="button" id="reset-progress" class="tool mt-5">{text.reset}</button>
+  </section>
+
+  <div id="toasts" role="status" aria-live="polite" data-label={text.toast}></div>
 </BaseLayout>
 
+<noscript>
+  <style>
+    .project-card .desc { display: block !important; }
+    .stage::before { content: '</>'; position: absolute; inset: 0; display: grid; place-content: center; color: var(--primary); font: 700 4rem var(--font-display); }
+  </style>
+</noscript>
+
 <style is:global>
-  :root {
-    --app-vh: 100vh;
-  }
+  :root { --app-vh: 100vh; }
+  .hero-section { min-height: calc(var(--app-vh) - var(--header-height, 0px)); }
 
-  .hero-section {
-    min-height: calc(var(--app-vh) - var(--header-height, 0px));
-  }
-
-  .project-card {
-    align-self: start;
-  }
-
-  .project-card .project-description {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-    line-clamp: 4;
+  .stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 0.92;
     overflow: hidden;
-    text-overflow: ellipsis;
-    max-height: 5.8rem;
-    transition: max-height 0.25s ease, opacity 0.2s ease;
-    opacity: 0.96;
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    background: var(--raised);
+    box-shadow: 0 8px 0 var(--shadow);
+  }
+  .stage canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+  .stage-flat { position: absolute; inset: 0; color: var(--primary); font: 700 4rem var(--font-display); }
+  .stage-secret { position: absolute; right: 10px; top: 10px; }
+  .stage-hint {
+    position: absolute; left: 10px; bottom: 10px; padding: 3px 8px; pointer-events: none;
+    border: 2px solid var(--line); border-radius: 8px; background: var(--surface);
+    font: 500 0.72rem var(--font-mono);
   }
 
-  .project-card[data-expanded='true'] .project-description {
-    display: block;
-    -webkit-line-clamp: unset;
-    line-clamp: unset;
-    max-height: none;
-    overflow: visible;
-    text-overflow: clip;
-    opacity: 1;
+  .item {
+    display: flex; width: 100%; flex-direction: column; align-items: center; padding: 6px;
+    border: 2px solid var(--line); border-radius: 12px; background: var(--raised);
+    font: 700 0.78rem var(--font-mono);
+  }
+  .item canvas { width: 76px; height: 76px; }
+  .item[data-collected] { border-color: var(--xp); box-shadow: inset 0 0 0 2px var(--xp); }
+
+  .quest-canvas { width: 100%; height: 170px; border-radius: 12px; background: var(--raised); }
+  .prize-canvas { width: 200px; height: 170px; justify-self: center; }
+
+  .project-card .desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+  .project-card[data-expanded='true'] .desc { display: block; }
+
+  /* Sem 3D: formas estáticas no mesmo espaço. */
+  html[data-3d='on'] .stage-flat { display: none; }
+  html[data-3d='on'] .stage-secret:not(:focus-visible) { clip-path: inset(50%); width: 1px; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden; }
+  html:not([data-3d='on']) .stage canvas,
+  html:not([data-3d='on']) .stage-hint { visibility: hidden; }
+  html:not([data-3d='on']) .item canvas,
+  html:not([data-3d='on']) .prize-canvas { background: var(--primary); clip-path: polygon(50% 18%, 78% 34%, 78% 66%, 50% 82%, 22% 66%, 22% 34%); }
+  html:not([data-3d='on']) .quest-canvas { background: repeating-linear-gradient(45deg, var(--raised) 0 14px, var(--surface) 14px 28px); }
+
+  .achievement { border: 2px dashed var(--line); border-radius: 12px; background: var(--surface); padding: 10px 14px; }
+  .achievement small { display: block; color: var(--muted); }
+  .achievement[data-done] { border-style: solid; box-shadow: inset 6px 0 0 var(--xp); padding-left: 18px; }
+
+  #toasts { position: fixed; right: 12px; bottom: 12px; z-index: 60; display: grid; gap: 8px; max-width: calc(100vw - 24px); pointer-events: none; }
+  .toast {
+    border: 2px solid var(--line); border-left: 10px solid var(--xp); border-radius: 12px; background: var(--surface);
+    padding: 8px 14px; font: 600 0.9rem var(--font-display); box-shadow: 0 5px 0 var(--shadow);
   }
 </style>
 
 <script>
-  function getToggleLabel(isExpanded: boolean) {
-    if (document.body.dataset.locale === 'pt') return isExpanded ? 'Mostrar menos' : 'Mostrar mais';
-    if (document.body.dataset.locale === 'es') return isExpanded ? 'Mostrar menos' : 'Mostrar más';
-    return isExpanded ? 'Show less' : 'Show more';
-  }
-
-  function setProjectCardState(card: Element, isExpanded: boolean) {
-    const desc = card.querySelector('.project-description') as HTMLElement | null;
-    const btnText = card.querySelector('.btn-text') as HTMLElement | null;
-    const button = card.querySelector('.toggle-expand-btn') as HTMLButtonElement | null;
-
-    if (!desc || !btnText || !button) return;
-
-    card.setAttribute('data-expanded', String(isExpanded));
-    button.setAttribute('aria-expanded', String(isExpanded));
-    btnText.textContent = getToggleLabel(isExpanded);
-
-    if (isExpanded) {
-      desc.style.maxHeight = `${desc.scrollHeight}px`;
-      desc.style.display = 'block';
-      desc.style.overflow = 'visible';
-      desc.style.textOverflow = 'clip';
-    } else {
-      desc.style.maxHeight = '5.8rem';
-      desc.style.display = '-webkit-box';
-      desc.style.overflow = 'hidden';
-      desc.style.textOverflow = 'ellipsis';
-    }
-  }
-
-  function syncProjectCardToggleVisibility() {
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('.project-card'));
-
-    cards.forEach((card) => {
-      const desc = card.querySelector('.project-description') as HTMLElement | null;
-      const button = card.querySelector('.toggle-expand-btn') as HTMLButtonElement | null;
-
-      if (!desc || !button) return;
-
-      const isExpanded = card.getAttribute('data-expanded') === 'true';
-      const needsToggle = desc.scrollHeight > desc.clientHeight + 2;
-      button.style.display = isExpanded || needsToggle ? 'inline-flex' : 'none';
-
-      if (!needsToggle && !isExpanded) {
-        card.setAttribute('data-expanded', 'false');
-        setProjectCardState(card, false);
-      }
-    });
-  }
-
-  document.body.dataset.locale = document.documentElement.lang.startsWith('pt') ? 'pt' : document.documentElement.lang.startsWith('es') ? 'es' : 'en';
-
-  function setupProjectCards() {
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('.project-card'));
-
-    cards.forEach((card) => {
-      const button = card.querySelector('.toggle-expand-btn') as HTMLButtonElement | null;
-      if (!button) return;
-
-      button.addEventListener('click', (event: MouseEvent) => {
-        event.preventDefault();
-        event.stopPropagation();
-
-        const isExpanded = card.getAttribute('data-expanded') === 'true';
-        const nextExpanded = !isExpanded;
-
-        cards.forEach((otherCard) => {
-          if (otherCard === card) {
-            setProjectCardState(otherCard, nextExpanded);
-          } else {
-            setProjectCardState(otherCard, false);
-          }
-        });
-      });
-    });
-
-    syncProjectCardToggleVisibility();
-  }
-
-  setupProjectCards();
-  const handleViewportChange = () => {
-    syncProjectCardToggleVisibility();
-  };
-
-  window.addEventListener('resize', handleViewportChange);
-  window.visualViewport?.addEventListener('resize', handleViewportChange);
-  window.visualViewport?.addEventListener('scroll', handleViewportChange);
-  document.addEventListener('astro:page-load', setupProjectCards);
+  import '../lib/game/ui';
 </script>

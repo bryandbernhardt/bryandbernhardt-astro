@@ -9,6 +9,7 @@ interface Props {
   description?: string;
   image?: string;
   lang?: 'en' | 'pt' | 'es';
+  game?: boolean;
 }
 
 const {
@@ -16,6 +17,7 @@ const {
   description = 'Bryan Dietrich Bernhardt — Full Stack Developer',
   image = '/favicon.svg',
   lang = 'en',
+  game = false,
 } = Astro.props;
 
 const htmlLang = lang === 'pt' ? 'pt-BR' : lang === 'es' ? 'es-ES' : 'en-US';
@@ -25,11 +27,12 @@ const htmlLang = lang === 'pt' ? 'pt-BR' : lang === 'es' ? 'es-ES' : 'en-US';
 <html lang={htmlLang}>
   <head>
     <BaseHead title={title} description={description} image={image} lang={lang} />
+    <noscript><style>.js-only { display: none !important; }</style></noscript>
     <slot name="head" />
   </head>
-  <body class="bg-white text-zinc-900 dark:bg-[#090d16] dark:text-slate-50">
-    <Header lang={lang} />
-    <main id="main-content" class="main-content bg-white dark:bg-[#090d16]" tabindex="-1">
+  <body>
+    <Header lang={lang} game={game} />
+    <main id="main-content" class="main-content" tabindex="-1">
       <slot />
     </main>
     <Footer lang={lang} />
