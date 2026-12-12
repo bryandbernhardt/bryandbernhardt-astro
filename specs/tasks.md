@@ -38,10 +38,10 @@ Cada tarefa termina com `pnpm run check` e `pnpm run build` sem erros e com `gra
 
 - [x] **T11. Verificação** (RNF1, RNF5, RNF6)
   Teclado, leitor de tela, contraste, SEO, claro e escuro, 3D ligado e desligado.
-- [ ] **T12. Preview na Vercel**
+- [x] **T12. Preview na Vercel**
   Publicar a branch, medir Lighthouse e JS, registrar os números.
   *Depende de você:* teste no seu celular e aprovação antes de ir para a produção.
-  *Situação em 2026-12-12:* branch publicada e preview gerado (https://bryandbernhardt-astro-o1lgwfjxz.vercel.app). O preview exige login na Vercel, então falta medir Lighthouse nele.
+  *Situação em 2026-12-12:* aprovado e levado para a `main`. O preview exigia login na Vercel, então o Lighthouse não foi medido nele.
 
 ## Ordem
 
