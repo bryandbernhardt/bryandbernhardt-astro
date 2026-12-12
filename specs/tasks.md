@@ -10,7 +10,7 @@ Cada tarefa termina com `pnpm run check` e `pnpm run build` sem erros e com `gra
 - [x] **T1. Medir o peso do Three.js** (RNF2)
   Instalar `three`, montar um módulo mínimo com o que a cena usa e medir o gzip no build.
   *Pronto quando:* o número está registrado em `design.md`. Acima de 200 KB, paro e apresento as opções.
-- [ ] **T2. Identidade visual** (design §1)
+- [x] **T2. Identidade visual** (design §1)
   Tokens em `global.css`, fontes servidas pelo projeto, botões, cartões e chips.
 - [ ] **T3. Aplicar a identidade** em Header, HomePage, Footer e 404 (RF7)
   *Pronto quando:* o site novo funciona sem 3D, em claro e escuro, nos três idiomas.

@@ -1,13 +1,173 @@
+@import "@fontsource/chakra-petch/latin-600.css";
+@import "@fontsource/chakra-petch/latin-700.css";
+@import "@fontsource/atkinson-hyperlegible/latin-400.css";
+@import "@fontsource/atkinson-hyperlegible/latin-700.css";
+@import "@fontsource/jetbrains-mono/latin-500.css";
+@import "@fontsource/jetbrains-mono/latin-700.css";
 @import "tailwindcss";
+
+:root {
+  --bg: #eef0fa;
+  --surface: #ffffff;
+  --raised: #e2e5f6;
+  --ink: #171a33;
+  --muted: #4a4f73;
+  --line: #171a33;
+  --primary: #4534e0;
+  --on-primary: #ffffff;
+  --xp: #ffb01f;
+  --ok: #0c7c5a;
+  --shadow: #171a33;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1128;
+    --surface: #1a1d40;
+    --raised: #262a55;
+    --ink: #eef0ff;
+    --muted: #b4b9e0;
+    --line: #5b61a6;
+    --primary: #9a90ff;
+    --on-primary: #10122b;
+    --xp: #ffc247;
+    --ok: #4fd6a8;
+    --shadow: #05061a;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-xp: var(--xp);
+  --color-ok: var(--ok);
+  --font-display: 'Chakra Petch', system-ui, sans-serif;
+  --font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height, 0px);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 68rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 6px 0 var(--shadow);
+    padding: 1.4rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding-inline: 1.5rem;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    font: 700 1rem var(--font-display);
+    text-decoration: none;
+    box-shadow: 0 5px 0 var(--shadow);
+    transition: transform 0.08s, box-shadow 0.08s;
+  }
+
+  .btn:active {
+    transform: translateY(5px);
+    box-shadow: 0 0 0 var(--shadow);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  .tool {
+    min-height: 44px;
+    padding-inline: 0.75rem;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.875rem;
+  }
+
+  .chip {
+    display: inline-block;
+    border: 2px solid var(--line);
+    border-radius: 8px;
+    background: var(--raised);
+    padding: 2px 9px;
+    font: 500 0.75rem var(--font-mono);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 2px solid var(--line);
+    border-radius: 99px;
+    background: var(--surface);
+    padding: 4px 12px;
+    font: 700 0.75rem var(--font-mono);
+  }
+}
 
 .arrow-icon {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
   width: 0.85rem;
   height: 0.85rem;
   flex-shrink: 0;
-  color: currentColor;
   transition: transform 0.15s ease;
 }
 
@@ -21,21 +181,10 @@
   stroke-linejoin: round;
 }
 
-.arrow-icon--right {
-  transform: translateX(0);
-}
-
-.group:hover .arrow-icon--right,
-:focus-visible + .arrow-icon--right,
 :hover > .arrow-icon--right {
   transform: translateX(2px);
 }
 
-.arrow-icon--diag {
-  transform: translate(0, 0);
-}
-
-.group:hover .arrow-icon--diag,
 :hover > .arrow-icon--diag {
   transform: translate(2px, -2px);
 }
