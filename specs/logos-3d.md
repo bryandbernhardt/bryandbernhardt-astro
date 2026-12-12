@@ -60,4 +60,15 @@ Simple Icons 16.40.0 (CC0) e Devicon 2.17.0 (MIT). As marcas pertencem aos respe
 - [x] **L-T2.** Lista de habilidades nos três idiomas e SVG plano no inventário.
 - [x] **L-T3.** `techLogo` no motor, inventário com balanço e volta no clique, troca de cores por tema.
 - [x] **L-T4.** Órbita do hero, computador e celular.
-- [ ] **L-T5.** Verificação: testes, check, build, navegador (claro, escuro, 3D desligado, sem JavaScript), peso do JavaScript, Lighthouse e `graphify update .`.
+- [x] **L-T5.** Verificação: testes, check, build, navegador (claro, escuro, 3D desligado, sem JavaScript), peso do JavaScript, Lighthouse e `graphify update .`.
+
+## 5. Medições
+
+Lighthouse 12, mobile, `/pt`, servidor local, WebGL por software:
+
+| Momento | Performance | TBT |
+|---|---|---|
+| Logos extrudados todos no carregamento | 68 | 1,4 s |
+| Uma extrusão por logo, 3 segmentos por curva, cenas montadas ao aparecer | 92 a 95 | 150 a 210 ms |
+
+Sem WebGL: 98. Acessibilidade, boas práticas e SEO: 100. JavaScript do 3D: 154 KB em gzip.

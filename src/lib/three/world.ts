@@ -58,17 +58,30 @@ export function paintLogo(logo: Mesh) {
   side.color.set(color).multiplyScalar(0.55);
 }
 
+const geometries = new Map<SVGSVGElement, ExtrudeGeometry>();
+
+/** Geometria de largura 1, extrudada uma vez por logo e reaproveitada no topo e no inventário. */
+function logoGeometry(svg: SVGSVGElement) {
+  let geometry = geometries.get(svg);
+  if (!geometry) {
+    const shapes = new SVGLoader().parse(svg.outerHTML).paths.flatMap((path) => path.toShapes());
+    const side = svg.viewBox.baseVal.width;
+    /* Poucos segmentos por curva: nos tamanhos usados não se percebe e custa bem menos. */
+    geometry = new ExtrudeGeometry(shapes, { depth: side * 0.16, bevelEnabled: false, curveSegments: 3 });
+    geometry.center();
+    geometry.scale(1 / side, 1 / side, 1 / side);
+    /* SVG cresce para baixo: girar meia volta endireita sem inverter as faces. */
+    geometry.rotateX(Math.PI);
+    geometries.set(svg, geometry);
+  }
+  return geometry;
+}
+
 /** Extruda o traçado do SVG da página, sem duplicar os dados no JavaScript. */
 export function techLogo(svg: SVGSVGElement, size: number) {
-  const shapes = new SVGLoader().parse(svg.outerHTML).paths.flatMap((path) => path.toShapes());
-  const side = svg.viewBox.baseVal.width;
-  const geometry = new ExtrudeGeometry(shapes, { depth: side * 0.16, bevelEnabled: false, curveSegments: 8 });
-  geometry.center();
-  geometry.scale(size / side, size / side, size / side);
-  /* SVG cresce para baixo: girar meia volta endireita sem inverter as faces. */
-  geometry.rotateX(Math.PI);
   /* Sem iluminação: a frente mantém a cor exata da marca e as laterais dão o volume. */
-  const logo = new Mesh(geometry, [new MeshBasicMaterial(), new MeshBasicMaterial()]);
+  const logo = new Mesh(logoGeometry(svg), [new MeshBasicMaterial(), new MeshBasicMaterial()]);
+  logo.scale.setScalar(size);
   logo.userData.svg = svg;
   paintLogo(logo);
   return logo;

@@ -2,6 +2,7 @@
 
 **Status:** aprovado em 2026-12-12 (portão 1 de 3)
 **Branch:** `feat/redesign-gamificado`, criada a partir de `origin/main`
+**Alterado por:** `logos-3d.md` (logos 3D no lugar dos cubos e quatro habilidades a mais)
 
 ## 1. Objetivo
 

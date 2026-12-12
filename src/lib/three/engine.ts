@@ -28,6 +28,8 @@ interface View {
   camera: PerspectiveCamera;
   pivot: Group;
   animations: Animated[];
+  /** Monta o modelo na primeira vez que a vista aparece. */
+  build?: () => Object3D;
   visible: boolean;
   /** 1 logo após um clique, decaindo até 0. */
   boost: number;
@@ -56,7 +58,7 @@ export function createEngine(hooks: Hooks) {
     schedule();
   });
 
-  function addView(canvas: HTMLCanvasElement, kind: View['kind'], key: string, object: Object3D, distance: number, height: number) {
+  function addView(canvas: HTMLCanvasElement, kind: View['kind'], key: string, build: () => Object3D, distance: number, height: number) {
     const scene = new Scene();
     const camera = new PerspectiveCamera(32, 1, 0.1, 50);
     camera.position.set(0, height, distance);
@@ -64,30 +66,26 @@ export function createEngine(hooks: Hooks) {
     const sun = new DirectionalLight(0xffffff, 2.2);
     sun.position.set(3, 5, 4);
     const pivot = new Group();
-    pivot.add(object);
     scene.add(new HemisphereLight(0xffffff, 0x40406a, 1.7), sun, pivot);
-    const animations: Animated[] = [];
-    object.traverse((child) => child.userData.animate && animations.push(child.userData.animate));
-    views.push({ kind, key, canvas, context: canvas.getContext('2d')!, scene, camera, pivot, animations, visible: false, boost: 0 });
+    views.push({ kind, key, canvas, context: canvas.getContext('2d')!, scene, camera, pivot, animations: [], build, visible: false, boost: 0 });
     observer.observe(canvas);
   }
 
   const items = [...document.querySelectorAll<HTMLCanvasElement>('canvas[data-view="item"]')];
   const svgs = new Map(items.map((canvas) => [canvas.dataset.name!, canvas.parentElement!.querySelector('svg')!]));
-  const orbit = (small ? HERO_LOGOS_SMALL : HERO_LOGOS).map((name) => techLogo(svgs.get(name)!, 0.46));
   const hero = document.querySelector<HTMLCanvasElement>('canvas[data-view="hero"]')!;
-  addView(hero, 'hero', '', workshop(orbit), 8.6, 2.7);
+  const orbit = () => (small ? HERO_LOGOS_SMALL : HERO_LOGOS).map((name) => techLogo(svgs.get(name)!, 0.46));
+  addView(hero, 'hero', '', () => workshop(orbit()), 8.6, 2.7);
   items.forEach((canvas) => {
     const name = canvas.dataset.name!;
-    addView(canvas, 'item', name, techLogo(svgs.get(name)!, 1.7), 4.2, 0);
+    addView(canvas, 'item', name, () => techLogo(svgs.get(name)!, 1.7), 4.2, 0);
   });
   document.querySelectorAll<HTMLCanvasElement>('canvas[data-view="quest"]').forEach((canvas) => {
     const index = Number(canvas.dataset.index);
-    const build = quests[index % quests.length];
-    addView(canvas, 'quest', String(index), build(), 5.4, 1.6);
+    addView(canvas, 'quest', String(index), quests[index % quests.length], 5.4, 1.6);
   });
   const prize = document.querySelector<HTMLCanvasElement>('canvas[data-view="prize"]');
-  if (prize) addView(prize, 'prize', '', envelope(), 4.6, 0.9);
+  if (prize) addView(prize, 'prize', '', envelope, 4.6, 0.9);
 
   /* ---------- entrada no hero ---------- */
   let yaw = -0.35;
@@ -118,9 +116,9 @@ export function createEngine(hooks: Hooks) {
       new Vector2(((event.clientX - bounds.left) / bounds.width) * 2 - 1, -((event.clientY - bounds.top) / bounds.height) * 2 + 1),
       view.camera,
     );
-    const mug = view.scene.getObjectByName('secret')!;
+    const mug = view.scene.getObjectByName('secret');
     /* Área de toque generosa em volta da caneca. */
-    if (ray.ray.distanceToPoint(mug.getWorldPosition(new Vector3())) < 0.45) hooks.onSecret();
+    if (mug && ray.ray.distanceToPoint(mug.getWorldPosition(new Vector3())) < 0.45) hooks.onSecret();
   });
   hero.addEventListener('keydown', (event) => {
     if (!running || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
@@ -147,6 +145,13 @@ export function createEngine(hooks: Hooks) {
     }
     view.camera.aspect = width / height;
     view.camera.updateProjectionMatrix();
+
+    if (view.build) {
+      const object = view.build();
+      view.build = undefined;
+      view.pivot.add(object);
+      object.traverse((child) => child.userData.animate && view.animations.push(child.userData.animate));
+    }
 
     const { pivot } = view;
     const boost = view.boost;
