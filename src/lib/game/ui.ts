@@ -73,7 +73,18 @@ function label(text: string | undefined) {
   toggle.textContent = text ?? '';
 }
 
+/* Testado antes de baixar o módulo: o Three.js exige WebGL 2. */
+const hasWebGL = !!document.createElement('canvas').getContext('webgl2');
+
+function unavailable() {
+  wanted = false;
+  toggle.disabled = true;
+  toggle.setAttribute('aria-pressed', 'false');
+  label(toggle.dataset.unavailable);
+}
+
 async function apply() {
+  if (!hasWebGL) return unavailable();
   label(wanted ? toggle.dataset.on : toggle.dataset.off);
   toggle.setAttribute('aria-pressed', String(wanted));
   if (!wanted) {
@@ -84,9 +95,7 @@ async function apply() {
     engine = await (loading ??= loadEngine());
     if (wanted) engine.start();
   } catch {
-    wanted = false;
-    toggle.disabled = true;
-    label(toggle.dataset.unavailable);
+    unavailable();
   }
 }
 

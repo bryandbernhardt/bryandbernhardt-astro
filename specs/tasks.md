@@ -36,7 +36,7 @@ Cada tarefa termina com `pnpm run check` e `pnpm run build` sem erros e com `gra
 
 ## Fase 4: aceite
 
-- [ ] **T11. Verificação** (RNF1, RNF5, RNF6)
+- [x] **T11. Verificação** (RNF1, RNF5, RNF6)
   Teclado, leitor de tela, contraste, SEO, claro e escuro, 3D ligado e desligado.
 - [ ] **T12. Preview na Vercel**
   Publicar a branch, medir Lighthouse e JS, registrar os números.

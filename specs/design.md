@@ -45,3 +45,14 @@ Ficha de jogo: HUD fixo no topo, blocos com borda grossa e sombra sólida, botõ
 ## 3. Tema escolhido
 
 **Oficina:** mesa com monitor, servidor, celular e cubos de tecnologia. O segredo é a caneca. Os temas espacial e RPG ficam só no protótipo.
+
+## 4. Medições locais (T11)
+
+Lighthouse 12, mobile, `/pt`, servidor local:
+
+| Cenário | Performance | LCP | TBT | CLS |
+|---|---|---|---|---|
+| Sem WebGL (3D não é baixado) | 99 | 1,7 s | 0 ms | 0,002 |
+| WebGL por software (3D ativo) | 91 | 2,5 s | 250 ms | 0 |
+
+Acessibilidade 100 e SEO 100. Contraste AA em claro e escuro (menor razão: 6,0). Falta medir no preview da Vercel.
