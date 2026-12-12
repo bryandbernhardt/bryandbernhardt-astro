@@ -104,7 +104,7 @@ export const siteContent = {
         arrival: { title: 'Arrival', hint: 'Reach the contact section' },
       },
     },
-    stackHighlights: ['.NET', 'Angular', 'Vue', 'TypeScript', 'Node.js', 'SQL', 'Docker', 'Git', 'C#', 'GraphQL'],
+    stackHighlights: ['.NET', 'Angular', 'Vue', 'TypeScript', 'Node.js', 'SQL Server', 'MySQL', 'PostgreSQL', 'Docker', 'Git', 'C#', 'GraphQL', 'Claude'],
   },
   pt: {
     meta: {
@@ -203,7 +203,7 @@ export const siteContent = {
         arrival: { title: 'Chegada', hint: 'Chegue ao contato' },
       },
     },
-    stackHighlights: ['.NET', 'Angular', 'Vue', 'TypeScript', 'Node.js', 'SQL', 'Docker', 'Git', 'C#', 'GraphQL'],
+    stackHighlights: ['.NET', 'Angular', 'Vue', 'TypeScript', 'Node.js', 'SQL Server', 'MySQL', 'PostgreSQL', 'Docker', 'Git', 'C#', 'GraphQL', 'Claude'],
   },
   es: {
     meta: {
@@ -302,7 +302,7 @@ export const siteContent = {
         arrival: { title: 'Llegada', hint: 'Llega al contacto' },
       },
     },
-    stackHighlights: ['.NET', 'Angular', 'Vue', 'TypeScript', 'Node.js', 'SQL', 'Docker', 'Git', 'C#', 'GraphQL'],
+    stackHighlights: ['.NET', 'Angular', 'Vue', 'TypeScript', 'Node.js', 'SQL Server', 'MySQL', 'PostgreSQL', 'Docker', 'Git', 'C#', 'GraphQL', 'Claude'],
   },
 } as const;
 
