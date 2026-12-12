@@ -186,15 +186,15 @@
     "semantic_hash": ""
   },
   "src/lib/logos.ts": {
-    "mtime": 1797090275.883764,
-    "seen": 1797090466.4489005,
-    "ast_hash": "eb58edd759e9f7688f0e271281cb3f4f",
+    "mtime": 1797090797.6597455,
+    "seen": 1797090828.8923566,
+    "ast_hash": "bdf7d46fb6935d6aa070f7a39f508503",
     "semantic_hash": ""
   },
   "specs/logos-3d.md": {
-    "mtime": 1797090465.9817243,
-    "seen": 1797090466.4489145,
-    "ast_hash": "76c9b26c9f32c6df5e6d3caadb5a493f",
+    "mtime": 1797090797.6600785,
+    "seen": 1797090828.8923707,
+    "ast_hash": "f0eb6f87682dea03e606a55a18dd78cf",
     "semantic_hash": ""
   },
   "specs/prototypes/logos.html": {
