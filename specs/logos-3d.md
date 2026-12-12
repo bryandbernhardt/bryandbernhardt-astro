@@ -57,7 +57,7 @@ Simple Icons 16.40.0 (CC0) e Devicon 2.17.0 (MIT). As marcas pertencem aos respe
 ## 4. Tarefas
 
 - [x] **L-T1.** `logos.ts` com testes: 13 itens, um traçado válido cada, nomes iguais aos do inventário.
-- [ ] **L-T2.** Lista de habilidades nos três idiomas e SVG plano no inventário.
-- [ ] **L-T3.** `techLogo` no motor, inventário com balanço e volta no clique, troca de cores por tema.
-- [ ] **L-T4.** Órbita do hero, computador e celular.
+- [x] **L-T2.** Lista de habilidades nos três idiomas e SVG plano no inventário.
+- [x] **L-T3.** `techLogo` no motor, inventário com balanço e volta no clique, troca de cores por tema.
+- [x] **L-T4.** Órbita do hero, computador e celular.
 - [ ] **L-T5.** Verificação: testes, check, build, navegador (claro, escuro, 3D desligado, sem JavaScript), peso do JavaScript, Lighthouse e `graphify update .`.

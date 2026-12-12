@@ -3,10 +3,14 @@
  * e copiada para o canvas 2D no lugar, sem estourar o limite de contextos WebGL.
  */
 import {
-  DirectionalLight, Group, HemisphereLight, PerspectiveCamera, Raycaster, Scene, Vector2, Vector3, WebGLRenderer,
+  DirectionalLight, Group, HemisphereLight, Mesh, PerspectiveCamera, Raycaster, Scene, Vector2, Vector3, WebGLRenderer,
   type Object3D,
 } from 'three';
-import { envelope, quests, techCube, workshop, type Animated } from './world';
+import { envelope, paintLogo, quests, techLogo, workshop, type Animated } from './world';
+
+/* Logos que orbitam no topo; o celular mostra menos. */
+const HERO_LOGOS = ['.NET', 'Angular', 'Vue', 'TypeScript', 'Node.js', 'Claude'];
+const HERO_LOGOS_SMALL = ['.NET', 'Angular', 'Claude'];
 
 interface Hooks {
   onHello(): void;
@@ -69,10 +73,14 @@ export function createEngine(hooks: Hooks) {
   }
 
   const items = [...document.querySelectorAll<HTMLCanvasElement>('canvas[data-view="item"]')];
-  const techs = items.map((canvas) => canvas.dataset.name!);
+  const svgs = new Map(items.map((canvas) => [canvas.dataset.name!, canvas.parentElement!.querySelector('svg')!]));
+  const orbit = (small ? HERO_LOGOS_SMALL : HERO_LOGOS).map((name) => techLogo(svgs.get(name)!, 0.46));
   const hero = document.querySelector<HTMLCanvasElement>('canvas[data-view="hero"]')!;
-  addView(hero, 'hero', '', workshop(techs.slice(0, small ? 3 : 6)), 8.6, 2.7);
-  items.forEach((canvas, i) => addView(canvas, 'item', canvas.dataset.name!, techCube(canvas.dataset.name!, i, 1.2), 4.6, 1));
+  addView(hero, 'hero', '', workshop(orbit), 8.6, 2.7);
+  items.forEach((canvas) => {
+    const name = canvas.dataset.name!;
+    addView(canvas, 'item', name, techLogo(svgs.get(name)!, 1.7), 4.2, 0);
+  });
   document.querySelectorAll<HTMLCanvasElement>('canvas[data-view="quest"]').forEach((canvas) => {
     const index = Number(canvas.dataset.index);
     const build = quests[index % quests.length];
@@ -148,7 +156,8 @@ export function createEngine(hooks: Hooks) {
       pivot.rotation.y += (yaw + look.x * 0.5 - pivot.rotation.y) * 0.15;
       pivot.rotation.x += (look.y * 0.2 - pivot.rotation.x) * 0.15;
     } else if (view.kind === 'item') {
-      pivot.rotation.set(0.35, time * 0.6 + boost * boost * 12, 0);
+      /* Balança sempre de frente; a volta completa só no clique. */
+      pivot.rotation.y = Math.sin(time * 1.2 + views.indexOf(view)) * 0.6 + boost * boost * Math.PI * 2;
       pivot.scale.setScalar(1 + boost * 0.25);
     } else if (view.kind === 'quest') {
       pivot.rotation.y = Math.sin(time * 0.5) * 0.6 + boost * boost * Math.PI * 2;
@@ -196,6 +205,11 @@ export function createEngine(hooks: Hooks) {
       frameId = requestAnimationFrame(frame);
     }
   }
+
+  /* Claro e escuro trocam as cores sem recarregar. */
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    for (const view of views) view.scene.traverse((child) => child instanceof Mesh && child.userData.svg && paintLogo(child));
+  });
 
   document.addEventListener('visibilitychange', schedule);
   renderer.domElement.addEventListener('webglcontextlost', () => hooks.onFail());

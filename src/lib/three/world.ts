@@ -1,19 +1,14 @@
 /** Modelos low-poly do tema Oficina, montados com primitivas. */
 import {
-  BoxGeometry, CanvasTexture, ConeGeometry, CylinderGeometry, Group, IcosahedronGeometry, Mesh,
-  MeshBasicMaterial, MeshStandardMaterial, SRGBColorSpace, TorusGeometry, type BufferGeometry, type Object3D,
+  BoxGeometry, ConeGeometry, CylinderGeometry, ExtrudeGeometry, Group, IcosahedronGeometry, Mesh,
+  MeshBasicMaterial, MeshStandardMaterial, TorusGeometry, type BufferGeometry, type Object3D,
 } from 'three';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 
 const C = {
   violet: 0x6a5cff, amber: 0xffb01f, mint: 0x2fc596, coral: 0xff6b5e, sky: 0x46b6ff, green: 0x57b55a,
   white: 0xf1f2ff, dark: 0x262a55, screen: 0x151833, grey: 0x8d93bd, wood: 0xa9713f,
 };
-const HUES = [C.violet, C.coral, C.mint, C.sky, C.green, C.amber, C.sky, C.coral, C.violet, C.coral];
-const SHORT: Record<string, string> = {
-  '.NET': '.NET', Angular: 'Ng', Vue: 'Vue', TypeScript: 'TS', 'Node.js': 'Node',
-  SQL: 'SQL', Docker: 'Dock', Git: 'Git', 'C#': 'C#', GraphQL: 'GQL',
-};
-
 /** Animação contínua opcional de um objeto, chamada a cada quadro. */
 export type Animated = (time: number) => void;
 
@@ -55,27 +50,34 @@ function animate<T extends Object3D>(object: T, update: (object: T, time: number
   return object;
 }
 
-export function techCube(name: string, index: number, size: number) {
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 128;
-  const context = canvas.getContext('2d')!;
-  context.fillStyle = `#${HUES[index % HUES.length].toString(16).padStart(6, '0')}`;
-  context.fillRect(0, 0, 128, 128);
-  const text = SHORT[name] ?? name.slice(0, 4);
-  context.fillStyle = '#10122b';
-  context.textAlign = 'center';
-  context.textBaseline = 'middle';
-  context.font = `700 ${text.length > 3 ? 36 : 46}px 'JetBrains Mono', monospace`;
-  context.fillText(text, 64, 66);
-  const texture = new CanvasTexture(canvas);
-  texture.colorSpace = SRGBColorSpace;
-  return new Mesh(new BoxGeometry(size, size, size), new MeshBasicMaterial({ map: texture }));
+/** Pinta o logo com a cor que o CSS dá ao SVG no tema atual. */
+export function paintLogo(logo: Mesh) {
+  const [front, side] = logo.material as MeshBasicMaterial[];
+  const color = getComputedStyle(logo.userData.svg as SVGSVGElement).fill;
+  front.color.set(color);
+  side.color.set(color).multiplyScalar(0.55);
+}
+
+/** Extruda o traçado do SVG da página, sem duplicar os dados no JavaScript. */
+export function techLogo(svg: SVGSVGElement, size: number) {
+  const shapes = new SVGLoader().parse(svg.outerHTML).paths.flatMap((path) => path.toShapes());
+  const side = svg.viewBox.baseVal.width;
+  const geometry = new ExtrudeGeometry(shapes, { depth: side * 0.16, bevelEnabled: false, curveSegments: 8 });
+  geometry.center();
+  geometry.scale(size / side, size / side, size / side);
+  /* SVG cresce para baixo: girar meia volta endireita sem inverter as faces. */
+  geometry.rotateX(Math.PI);
+  /* Sem iluminação: a frente mantém a cor exata da marca e as laterais dão o volume. */
+  const logo = new Mesh(geometry, [new MeshBasicMaterial(), new MeshBasicMaterial()]);
+  logo.userData.svg = svg;
+  paintLogo(logo);
+  return logo;
 }
 
 const phone = () => group(box(0.55, 1, 0.1, C.dark), box(0.46, 0.84, 0.02, C.sky, 0, 0, 0.06, true));
 
-/** Cena do topo: mesa, monitor, servidor, celular, cubos e a caneca (segredo). */
-export function workshop(techs: string[]) {
+/** Cena do topo: mesa, monitor, servidor, celular, logos em órbita e a caneca (segredo). */
+export function workshop(logos: Object3D[]) {
   const screen = group(box(1.5, 0.95, 0.1, C.dark), box(1.36, 0.82, 0.02, C.screen, 0, 0, 0.06));
   [[0.7, C.mint], [0.45, C.amber], [0.9, C.sky], [0.55, C.coral]].forEach(([width, color], i) =>
     screen.add(box(width, 0.07, 0.02, color, -0.55 + width / 2, 0.24 - i * 0.16, 0.08, true)),
@@ -89,11 +91,11 @@ export function workshop(techs: string[]) {
     }));
   }
 
-  const cubes = group(...techs.map((name, i) => {
-    const angle = (i / techs.length) * Math.PI * 2;
-    return animate(techCube(name, i, 0.3), (cube, t) => {
-      cube.position.set(Math.cos(angle + t * 0.25) * 1.9, 1.05 + Math.sin(t * 1.5 + i) * 0.14, Math.sin(angle + t * 0.25) * 1.9);
-      cube.rotation.y = t * 0.5 + i;
+  const orbit = group(...logos.map((logo, i) => {
+    const angle = (i / logos.length) * Math.PI * 2;
+    return animate(logo, (object, t) => {
+      object.position.set(Math.cos(angle + t * 0.25) * 1.9, 1.05 + Math.sin(t * 1.5 + i) * 0.14, Math.sin(angle + t * 0.25) * 1.9);
+      object.rotation.y = Math.sin(t + i) * 0.6;
     });
   }));
 
@@ -111,7 +113,7 @@ export function workshop(techs: string[]) {
     place(phone(), 0.75, -0.06, 0.25, 0.5),
     place(rack, 1.35, 0.06, -0.5, 0.9),
     mug,
-    cubes,
+    orbit,
   );
 }
 
