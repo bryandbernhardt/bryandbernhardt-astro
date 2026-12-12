@@ -38,7 +38,7 @@ Esta spec altera `requirements.md`: substitui os cubos do RF2 e acrescenta conte
 | SQL Server | Devicon | `#EE352C` | igual |
 | MySQL | Simple Icons | `#4479A1` | `#6FA8D0` |
 | PostgreSQL | Simple Icons | `#4169E1` | `#7C9BFF` |
-| Docker | Simple Icons | `#6172FF` | igual |
+| Docker | Devicon (baleia clássica) | `#019BC6` | igual |
 | Git | Simple Icons | `#F03C2E` | igual |
 | C# | Devicon | `#68217A` | `#C77BDB` |
 | GraphQL | Simple Icons | `#E10098` | igual |
