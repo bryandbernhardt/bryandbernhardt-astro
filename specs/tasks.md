@@ -7,7 +7,7 @@ Cada tarefa termina com `pnpm run check` e `pnpm run build` sem erros e com `gra
 
 ## Fase 1: risco e base
 
-- [ ] **T1. Medir o peso do Three.js** (RNF2)
+- [x] **T1. Medir o peso do Three.js** (RNF2)
   Instalar `three`, montar um módulo mínimo com o que a cena usa e medir o gzip no build.
   *Pronto quando:* o número está registrado em `design.md`. Acima de 200 KB, paro e apresento as opções.
 - [ ] **T2. Identidade visual** (design §1)

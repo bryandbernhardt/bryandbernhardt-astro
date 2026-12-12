@@ -40,7 +40,7 @@ Ficha de jogo: HUD fixo no topo, blocos com borda grossa e sombra sólida, botõ
 - **Só o visível anima:** `IntersectionObserver` por vista, pausa com a aba oculta, cerca de 30 quadros por segundo e densidade máxima de 1,5 no celular.
 - **Carregamento:** `import()` dinâmico depois do conteúdo. Three.js vai no bundle do site, sem CDN.
 - **Desligado:** o módulo 3D nem é baixado, e o espaço é ocupado por formas estáticas.
-- **Risco:** o limite de 200 KB (RNF2) precisa ser medido na primeira tarefa. O Three.js com `WebGLRenderer` fica perto desse valor.
+- **Peso medido (T1):** Three.js 0.187 com as classes que a cena usa: 544 KB minificado, **136 KB em gzip**, 112 KB em brotli. Dentro do limite de 200 KB (RNF2).
 
 ## 3. Tema escolhido
 
