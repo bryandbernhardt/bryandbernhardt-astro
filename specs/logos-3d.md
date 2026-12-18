@@ -14,7 +14,7 @@ Esta spec altera `requirements.md`: substitui os cubos do RF2 e acrescenta conte
 
 | # | Requisito |
 |---|---|
-| L1 | O inventário tem 13 itens, nesta ordem: .NET, Angular, Vue, TypeScript, Node.js, SQL Server, MySQL, PostgreSQL, Docker, Git, C#, GraphQL, Claude. Vale para en, pt e es |
+| L1 | O inventário tem 14 itens, nesta ordem: .NET, Angular, Vue, TypeScript, Node.js, SQL Server, MySQL, PostgreSQL, Docker, Azure, Git, C#, GraphQL, Claude. Vale para en, pt e es |
 | L2 | "SQL" sai do inventário e continua nas etiquetas dos projetos |
 | L3 | Cada item mostra o logo com espessura, solto, com o nome em texto |
 | L4 | No hero orbitam .NET, Angular, Vue, TypeScript, Node.js e Claude. No celular, .NET, Angular e Claude |
@@ -39,6 +39,7 @@ Esta spec altera `requirements.md`: substitui os cubos do RF2 e acrescenta conte
 | MySQL | Simple Icons | `#4479A1` | `#6FA8D0` |
 | PostgreSQL | Simple Icons | `#4169E1` | `#7C9BFF` |
 | Docker | Devicon (baleia clássica) | `#019BC6` | igual |
+| Azure | Devicon (plain) | `#0078D4` | igual |
 | Git | Simple Icons | `#F03C2E` | igual |
 | C# | Devicon | `#68217A` | `#C77BDB` |
 | GraphQL | Simple Icons | `#E10098` | igual |
@@ -48,7 +49,7 @@ Simple Icons 16.40.0 (CC0) e Devicon 2.17.0 (MIT). As marcas pertencem aos respe
 
 ### Implementação
 
-- `src/lib/logos.ts`: nome, `viewBox`, traçado e cores dos 13 logos, copiados para o projeto, sem dependência em tempo de execução.
+- `src/lib/logos.ts`: nome, `viewBox`, traçado e cores dos 14 logos, copiados para o projeto, sem dependência em tempo de execução.
 - `HomePage.astro` gera o SVG plano de cada item no build. O motor lê o traçado desse SVG, sem duplicar os dados no JavaScript.
 - `world.ts`: `techCube` vira `techLogo`, com `SVGLoader` e `ExtrudeGeometry` (espessura de 16% da largura).
 - Frente e laterais usam `MeshBasicMaterial`: a frente mantém a cor exata e as laterais ficam um tom abaixo.
@@ -56,7 +57,7 @@ Simple Icons 16.40.0 (CC0) e Devicon 2.17.0 (MIT). As marcas pertencem aos respe
 
 ## 4. Tarefas
 
-- [x] **L-T1.** `logos.ts` com testes: 13 itens, um traçado válido cada, nomes iguais aos do inventário.
+- [x] **L-T1.** `logos.ts` com testes: 14 itens, um traçado válido cada, nomes iguais aos do inventário.
 - [x] **L-T2.** Lista de habilidades nos três idiomas e SVG plano no inventário.
 - [x] **L-T3.** `techLogo` no motor, inventário com balanço e volta no clique, troca de cores por tema.
 - [x] **L-T4.** Órbita do hero, computador e celular.

@@ -3,9 +3,9 @@ import { test } from 'node:test';
 import { LOGOS } from './logos.ts';
 import { siteContent } from './siteContent.ts';
 
-const NAMES = ['.NET', 'Angular', 'Vue', 'TypeScript', 'Node.js', 'SQL Server', 'MySQL', 'PostgreSQL', 'Docker', 'Git', 'C#', 'GraphQL', 'Claude'];
+const NAMES = ['.NET', 'Angular', 'Vue', 'TypeScript', 'Node.js', 'SQL Server', 'MySQL', 'PostgreSQL', 'Docker', 'Azure', 'Git', 'C#', 'GraphQL', 'Claude'];
 
-test('has the 13 logos in inventory order', () => {
+test('has the 14 logos in inventory order', () => {
   assert.deepEqual(LOGOS.map((logo) => logo.name), NAMES);
 });
 
