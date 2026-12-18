@@ -137,7 +137,7 @@ export function workshop(logos: Object3D[]) {
     box(0.1, 0.4, 0.8, C.wood, -0.9, -0.42, 0),
     box(0.1, 0.4, 0.8, C.wood, 0.9, -0.42, 0),
     place(screen, -0.15, 0.52, -0.2),
-    box(0.12, 0.2, 0.1, C.grey, -0.15, 0, -0.2),
+    box(0.12, 0.25, 0.08, C.grey, -0.15, -0.03, -0.2),
     box(1, 0.05, 0.34, C.white, -0.15, -0.12, 0.25),
     place(claudeMascot(), -0.8, -0.15, 0, 0.65),
     place(rack, 1.35, 0.06, -0.5, 0.9),
