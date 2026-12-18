@@ -1,14 +1,14 @@
 /** Modelos low-poly do tema Oficina, montados com primitivas. */
 import {
   BoxGeometry, ConeGeometry, CylinderGeometry, ExtrudeGeometry, Group, IcosahedronGeometry, Mesh,
-  MeshBasicMaterial, MeshStandardMaterial, TorusGeometry, type BufferGeometry, type Object3D,
+  MeshBasicMaterial, MeshStandardMaterial, Shape, TorusGeometry, Vector2, type BufferGeometry, type Object3D,
 } from 'three';
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 
 const C = {
   violet: 0x6a5cff, amber: 0xffb01f, mint: 0x2fc596, coral: 0xff6b5e, sky: 0x46b6ff, green: 0x57b55a,
   white: 0xf1f2ff, dark: 0x262a55, screen: 0x151833, grey: 0x8d93bd, wood: 0xa9713f,
-  claude: 0xd97757, ink: 0x1b1b1f,
+  claude: 0xd97757, ink: 0x1b1b1f, primary: 0x4534e0,
 };
 /** Animação contínua opcional de um objeto, chamada a cada quadro. */
 export type Animated = (time: number) => void;
@@ -175,12 +175,25 @@ function visit() {
 
 export const quests = [truck, visit];
 
-/** Envelope: a recompensa do contato. */
+/** Polígono extrudado (triângulos e bolso do envelope). */
+function slab(points: [number, number][], depth: number, color: number, z = 0, glow = false) {
+  const shape = new Shape(points.map(([x, y]) => new Vector2(x, y)));
+  const result = mesh(new ExtrudeGeometry(shape, { depth, bevelEnabled: false }), color, 0, 0, z, glow);
+  return result;
+}
+
+/** Envelope aberto: aba atrás, carta saindo, bolso em V na frente e lacre. */
 export function envelope() {
-  const fold = [-1, 1].map((side) => {
-    const bar = box(0.92, 0.08, 0.04, C.amber, side * 0.36, 0.2, 0.08);
-    bar.rotation.z = side * 0.6;
-    return bar;
-  });
-  return group(box(1.5, 0.95, 0.12, C.white), ...fold, mesh(new IcosahedronGeometry(0.18, 1), C.coral, 0, -0.02, 0.1));
+  const back = box(1.5, 1, 0.1, C.primary);
+  const flap = slab([[-0.75, 0.5], [0.75, 0.5], [0, 1.08]], 0.06, C.violet, -0.06);
+  const letter = group(
+    box(1.2, 0.95, 0.03, C.white, 0, 0.18, 0.08, true),
+    box(0.7, 0.06, 0.02, C.mint, 0, 0.5, 0.1, true),
+    box(0.52, 0.06, 0.02, C.amber, 0, 0.35, 0.1, true),
+    box(0.3, 0.06, 0.02, C.sky, 0, 0.2, 0.1, true),
+  );
+  const pocket = slab([[-0.75, -0.5], [0.75, -0.5], [0.75, 0.5], [0, -0.06], [-0.75, 0.5]], 0.05, C.sky, 0.1);
+  const seal = mesh(new CylinderGeometry(0.15, 0.15, 0.06, 14), C.coral, 0, -0.08, 0.18);
+  seal.rotation.x = Math.PI / 2;
+  return group(back, flap, letter, pocket, seal);
 }
