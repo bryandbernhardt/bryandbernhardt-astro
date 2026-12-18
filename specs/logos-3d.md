@@ -23,6 +23,7 @@ Esta spec altera `requirements.md`: substitui os cubos do RF2 e acrescenta conte
 | L7 | Com o 3D desligado ou sem JavaScript, o inventário mostra o logo plano |
 | L8 | Conquistas e progresso não mudam: 3 itens diferentes liberam "Inventário" |
 | L9 | O JavaScript do 3D continua abaixo de 200 KB em gzip e a performance mobile em 90 ou mais |
+| L10 | O mascote do Claude, em blocos laranja e com um braço que acena, fica sobre a mesa do computador, à esquerda do teclado |
 
 ## 3. Design
 
@@ -61,6 +62,7 @@ Simple Icons 16.40.0 (CC0) e Devicon 2.17.0 (MIT). As marcas pertencem aos respe
 - [x] **L-T2.** Lista de habilidades nos três idiomas e SVG plano no inventário.
 - [x] **L-T3.** `techLogo` no motor, inventário com balanço e volta no clique, troca de cores por tema.
 - [x] **L-T4.** Órbita do hero, computador e celular.
+- [x] **L-T6.** Mascote do Claude sobre a mesa (`claudeMascot` em `world.ts`).
 - [x] **L-T5.** Verificação: testes, check, build, navegador (claro, escuro, 3D desligado, sem JavaScript), peso do JavaScript, Lighthouse e `graphify update .`.
 
 ## 5. Medições

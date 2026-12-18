@@ -8,6 +8,7 @@ import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 const C = {
   violet: 0x6a5cff, amber: 0xffb01f, mint: 0x2fc596, coral: 0xff6b5e, sky: 0x46b6ff, green: 0x57b55a,
   white: 0xf1f2ff, dark: 0x262a55, screen: 0x151833, grey: 0x8d93bd, wood: 0xa9713f,
+  claude: 0xd97757, ink: 0x1b1b1f,
 };
 /** Animação contínua opcional de um objeto, chamada a cada quadro. */
 export type Animated = (time: number) => void;
@@ -89,7 +90,25 @@ export function techLogo(svg: SVGSVGElement, size: number) {
 
 const phone = () => group(box(0.55, 1, 0.1, C.dark), box(0.46, 0.84, 0.02, C.sky, 0, 0, 0.06, true));
 
-/** Cena do topo: mesa, monitor, servidor, celular, logos em órbita e a caneca (segredo). */
+/** Mascote do Claude, em blocos: corpo laranja, olhos, quatro pernas e um braço que acena. */
+function claudeMascot() {
+  const wave = animate(box(0.1, 0.12, 0.1, C.claude, 0.3, 0.27, 0), (arm, t) => {
+    arm.position.y = 0.27 + Math.max(0, Math.sin(t * 2.2)) * 0.1;
+  });
+  const body = group(
+    box(0.5, 0.3, 0.28, C.claude, 0, 0.27, 0),
+    box(0.1, 0.12, 0.1, C.claude, -0.3, 0.25, 0),
+    wave,
+    box(0.06, 0.1, 0.02, C.ink, -0.1, 0.3, 0.15),
+    box(0.06, 0.1, 0.02, C.ink, 0.1, 0.3, 0.15),
+    ...[-0.17, -0.06, 0.06, 0.17].map((x) => box(0.07, 0.12, 0.07, C.claude, x, 0.06, 0)),
+  );
+  return animate(body, (object, t) => {
+    object.rotation.y = 0.35 + Math.sin(t * 0.8) * 0.12;
+  });
+}
+
+/** Cena do topo: mesa, monitor, servidor, celular, logos em órbita, o mascote do Claude e a caneca (segredo). */
 export function workshop(logos: Object3D[]) {
   const screen = group(box(1.5, 0.95, 0.1, C.dark), box(1.36, 0.82, 0.02, C.screen, 0, 0, 0.06));
   [[0.7, C.mint], [0.45, C.amber], [0.9, C.sky], [0.55, C.coral]].forEach(([width, color], i) =>
@@ -123,6 +142,7 @@ export function workshop(logos: Object3D[]) {
     place(screen, -0.15, 0.52, -0.2),
     box(0.12, 0.2, 0.1, C.grey, -0.15, 0, -0.2),
     box(1, 0.05, 0.34, C.white, -0.15, -0.12, 0.25),
+    place(claudeMascot(), -0.8, -0.15, 0, 0.65),
     place(phone(), 0.75, -0.06, 0.25, 0.5),
     place(rack, 1.35, 0.06, -0.5, 0.9),
     mug,
