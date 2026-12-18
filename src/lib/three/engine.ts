@@ -9,8 +9,8 @@ import {
 import { envelope, paintLogo, quests, techLogo, workshop, type Animated } from './world';
 
 /* Logos que orbitam no topo; o celular mostra menos. */
-const HERO_LOGOS = ['.NET', 'Angular', 'Vue', 'TypeScript', 'Node.js', 'Claude'];
-const HERO_LOGOS_SMALL = ['.NET', 'Angular', 'Claude'];
+const HERO_LOGOS = ['.NET', 'Angular', 'Vue', 'TypeScript', 'Node.js', 'Azure'];
+const HERO_LOGOS_SMALL = ['.NET', 'Angular', 'Azure'];
 
 interface Hooks {
   onHello(): void;

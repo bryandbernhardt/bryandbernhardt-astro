@@ -17,7 +17,7 @@ Esta spec altera `requirements.md`: substitui os cubos do RF2 e acrescenta conte
 | L1 | O inventário tem 14 itens, nesta ordem: .NET, Angular, Vue, TypeScript, Node.js, SQL Server, MySQL, PostgreSQL, Docker, Azure, Git, C#, GraphQL, Claude. Vale para en, pt e es |
 | L2 | "SQL" sai do inventário e continua nas etiquetas dos projetos |
 | L3 | Cada item mostra o logo com espessura, solto, com o nome em texto |
-| L4 | No hero orbitam .NET, Angular, Vue, TypeScript, Node.js e Claude. No celular, .NET, Angular e Claude |
+| L4 | No hero orbitam .NET, Angular, Vue, TypeScript, Node.js e Azure. No celular, .NET, Angular e Azure |
 | L5 | Frente na cor oficial, sem alterar o formato. Cor clareada só onde some no modo escuro |
 | L6 | Os logos balançam, sempre legíveis, e dão a volta completa no clique |
 | L7 | Com o 3D desligado ou sem JavaScript, o inventário mostra o logo plano |
