@@ -17,8 +17,8 @@ Cada tarefa termina com `pnpm run check` e `pnpm run build` sem erros e com `gra
 
 ## Fase 2: jogo sem 3D
 
-- [x] **T4. Progresso e conquistas** (RF5, RF6)
-  `lib/game/progress.ts` com testes, barra no HUD, avisos, lista e botão de zerar.
+- [x] **T4. Progresso e conquistas** (RF5, RF6) — removido em 2026-12-18
+  A barra de XP, os avisos, a lista de conquistas e o botão de zerar saíram do site.
   *Pronto quando:* dá para chegar a 100% sem WebGL.
 - [x] **T5. Textos novos** em en, pt e es (RF7)
 

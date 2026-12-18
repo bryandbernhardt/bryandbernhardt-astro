@@ -17,7 +17,7 @@ Dar ao portfólio uma cara de jogo, com elementos 3D interativos, sem atrapalhar
 ### Dentro
 - Mesma estrutura de seções e mesma ordem: hero, sobre, projetos, contato.
 - Identidade visual nova (cores, tipografia, cartões, botões), em claro e escuro, seguindo a preferência do sistema.
-- Objetos 3D interativos, barra de progresso e conquistas.
+- Objetos 3D interativos.
 - Página 404 com a identidade nova, sem 3D.
 - Textos novos em en, pt e es.
 
@@ -31,7 +31,7 @@ Dar ao portfólio uma cara de jogo, com elementos 3D interativos, sem atrapalhar
 
 ### RF1. Base em HTML
 - Todo o conteúdo está no HTML gerado no build e pode ser lido sem JavaScript e sem WebGL.
-- Sem JavaScript, barra de progresso, conquistas e controles do 3D não aparecem.
+- Sem JavaScript, os controles do 3D não aparecem.
 
 ### RF2. Objetos 3D
 | Onde | Comportamento |
@@ -57,26 +57,11 @@ Três protótipos do mesmo hero, para escolha no portão 2:
 - Se o contexto WebGL for perdido ou a taxa de quadros ficar muito baixa, o 3D é desligado sem quebrar a página.
 - Com o 3D desligado, o espaço dos objetos não fica vazio nem desloca o layout.
 
-### RF5. Progresso
-- A barra mede quanto do site foi explorado, de 0 a 100%, com base nas conquistas obtidas.
-
-### RF6. Conquistas
-| # | Conquista | Condição |
-|---|---|---|
-| 1 | Primeiro contato | Interagir com o objeto do hero |
-| 2 | Ficha do personagem | Ver a seção Sobre |
-| 3 | Inventário | Clicar em 3 tecnologias |
-| 4 | Missão aceita | Abrir os detalhes de um projeto |
-| 5 | Chegada | Ver a seção de contato |
-
-- Avisos discretos, que somem sozinhos, não cobrem botões nem roubam o foco, e são anunciados a leitores de tela.
-- Progresso salvo em `localStorage`, com opção de zerar.
-- Nenhum conteúdo fica bloqueado por conquista.
-- Com o 3D desligado, as conquistas que dependem de objetos (1 e 3) têm um equivalente em HTML, para que 100% continue possível.
+### RF5 e RF6 (removidos)
+A barra de XP e as conquistas foram retiradas do site em 2026-12-18. O 3D e o inventário continuam interativos, sem progresso salvo.
 
 ### RF7. Idiomas
 - As rotas `/`, `/pt` e `/es` e a lógica atual de preferência de idioma continuam iguais.
-- O progresso é o mesmo nos três idiomas.
 
 ### RF8. Celular
 - Experiência 3D simplificada: toque no lugar do mouse, câmera fixa ou guiada, menos objetos e efeitos.

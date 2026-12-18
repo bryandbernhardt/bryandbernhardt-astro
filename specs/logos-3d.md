@@ -21,7 +21,7 @@ Esta spec altera `requirements.md`: substitui os cubos do RF2 e acrescenta conte
 | L5 | Frente na cor oficial, sem alterar o formato. Cor clareada só onde some no modo escuro |
 | L6 | Os logos balançam, sempre legíveis, e dão a volta completa no clique |
 | L7 | Com o 3D desligado ou sem JavaScript, o inventário mostra o logo plano |
-| L8 | Conquistas e progresso não mudam: 3 itens diferentes liberam "Inventário" |
+| L8 | (removido) Conquistas e barra de XP foram retiradas do site |
 | L9 | O JavaScript do 3D continua abaixo de 200 KB em gzip e a performance mobile em 90 ou mais |
 | L10 | O mascote do Claude, em blocos laranja e com um braço que acena, fica sobre a mesa do computador, à esquerda do teclado |
 

@@ -18,7 +18,6 @@ Ficha de jogo: HUD fixo no topo, blocos com borda grossa e sombra sólida, botõ
 | `line` | `#171a33` | `#5b61a6` | bordas |
 | `primary` | `#4534e0` | `#9a90ff` | ação principal |
 | `on-primary` | `#ffffff` | `#10122b` | texto sobre `primary` |
-| `xp` | `#ffb01f` | `#ffc247` | somente progresso e recompensas |
 | `ok` | `#0c7c5a` | `#4fd6a8` | status disponível |
 | `shadow` | `#171a33` | `#05061a` | sombra sólida |
 
@@ -31,10 +30,9 @@ Ficha de jogo: HUD fixo no topo, blocos com borda grossa e sombra sólida, botõ
 |---|---|
 | `src/styles/global.css` | tokens acima, via `@theme` do Tailwind |
 | `src/lib/siteContent.ts` | textos novos em en, pt e es |
-| `src/lib/game/progress.ts` | conquistas, progresso e `localStorage`; sem dependência de 3D |
 | `src/lib/three/engine.ts` | um único renderer, vistas, pausa, fallback |
 | `src/lib/three/world.ts` | modelos do tema escolhido |
-| `src/components/` | HUD, palco do hero, inventário, cartões, avisos |
+| `src/components/` | botão 3D, palco do hero, inventário, cartões |
 
 - **Um contexto WebGL:** cada objeto é renderizado em um canvas fora da tela e copiado para um canvas 2D no lugar. Evita o limite de contextos do navegador.
 - **Só o visível anima:** `IntersectionObserver` por vista, pausa com a aba oculta, cerca de 30 quadros por segundo e densidade máxima de 1,5 no celular.

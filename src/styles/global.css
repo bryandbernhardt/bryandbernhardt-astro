@@ -15,7 +15,6 @@
   --line: #171a33;
   --primary: #4534e0;
   --on-primary: #ffffff;
-  --xp: #ffb01f;
   --ok: #0c7c5a;
   --shadow: #171a33;
 }
@@ -30,7 +29,6 @@
     --line: #5b61a6;
     --primary: #9a90ff;
     --on-primary: #10122b;
-    --xp: #ffc247;
     --ok: #4fd6a8;
     --shadow: #05061a;
   }
@@ -45,7 +43,6 @@
   --color-line: var(--line);
   --color-primary: var(--primary);
   --color-on-primary: var(--on-primary);
-  --color-xp: var(--xp);
   --color-ok: var(--ok);
   --font-display: 'Chakra Petch', system-ui, sans-serif;
   --font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif;

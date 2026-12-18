@@ -125,12 +125,7 @@ const languageLabel = {
 
   {
     game && (
-      <div class="js-only wrap flex items-center gap-3 pb-2">
-        <span class="font-mono text-xs font-bold" aria-hidden="true">XP</span>
-        <div id="xp-track" class="h-3.5 flex-1 overflow-hidden rounded-full border-2 border-line bg-raised" role="progressbar" aria-label={text.xpLabel} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div id="xp-fill" class="h-full w-0 bg-xp transition-[width] duration-300" />
-        </div>
-        <span id="xp-value" class="w-10 text-right font-mono text-xs font-bold">0%</span>
+      <div class="js-only wrap flex items-center justify-end gap-3 pb-2">
         <button type="button" id="toggle-3d" class="tool" aria-pressed="false" data-on={text.on} data-off={text.off} data-unavailable={text.unavailable}>
           {text.off}
         </button>

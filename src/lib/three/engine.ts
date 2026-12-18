@@ -13,8 +13,6 @@ const HERO_LOGOS = ['.NET', 'Angular', 'Vue', 'TypeScript', 'Node.js', 'Azure'];
 const HERO_LOGOS_SMALL = ['.NET', 'Angular', 'Azure'];
 
 interface Hooks {
-  onHello(): void;
-  hasArrived(): boolean;
   onFail(): void;
 }
 
@@ -99,21 +97,13 @@ export function createEngine(hooks: Hooks) {
     if (!drag) return;
     yaw += (event.clientX - drag.x) * 0.01;
     drag.x = event.clientX;
-    if (running && Math.abs(event.clientX - drag.startX) > 30) hooks.onHello();
   });
   hero.addEventListener('pointercancel', () => (drag = undefined));
-  hero.addEventListener('pointerup', (event) => {
-    if (!drag) return;
-    const tap = Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < 8;
-    drag = undefined;
-    if (!tap || !running) return;
-    hooks.onHello();
-  });
+  hero.addEventListener('pointerup', () => (drag = undefined));
   hero.addEventListener('keydown', (event) => {
     if (!running || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
     event.preventDefault();
     yaw += event.key === 'ArrowLeft' ? -0.3 : 0.3;
-    hooks.onHello();
   });
   /* No toque a câmera fica fixa: só o mouse move a cena. */
   addEventListener('pointermove', (event) => {
@@ -158,7 +148,7 @@ export function createEngine(hooks: Hooks) {
       pivot.position.y = Math.sin(boost * Math.PI) * 0.35;
     } else {
       pivot.rotation.y = Math.sin(time * 0.8) * 0.5;
-      pivot.position.y = Math.sin(time * 2) * (hooks.hasArrived() ? 0.14 : 0.04);
+      pivot.position.y = Math.sin(time * 2) * (0.14);
     }
     for (const animation of view.animations) animation(time);
 
