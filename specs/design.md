@@ -32,7 +32,7 @@ Ficha de jogo: HUD fixo no topo, blocos com borda grossa e sombra sólida, botõ
 | `src/lib/siteContent.ts` | textos novos em en, pt e es |
 | `src/lib/three/engine.ts` | um único renderer, vistas, pausa, fallback |
 | `src/lib/three/world.ts` | modelos do tema escolhido |
-| `src/components/` | botão 3D, cena do hero (sem caixa: o computador fica direto sobre o fundo da página), inventário, cartões |
+| `src/components/` | botão 3D (dentro do menu), cena do hero (sem caixa: o computador fica direto sobre o fundo da página), inventário, cartões |
 
 - **Um contexto WebGL:** cada objeto é renderizado em um canvas fora da tela e copiado para um canvas 2D no lugar. Evita o limite de contextos do navegador.
 - **Só o visível anima:** `IntersectionObserver` por vista, pausa com a aba oculta, cerca de 30 quadros por segundo e densidade máxima de 1,5 no celular.

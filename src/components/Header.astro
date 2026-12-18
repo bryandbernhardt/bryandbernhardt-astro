@@ -119,19 +119,18 @@ const languageLabel = {
             </svg>
           </span>
         </label>
+
+        {
+          game && (
+            <button type="button" id="toggle-3d" class="js-only tool w-full sm:w-auto" aria-pressed="false" data-on={text.on} data-off={text.off} data-unavailable={text.unavailable}>
+              {text.off}
+            </button>
+          )
+        }
       </div>
     </nav>
   </div>
 
-  {
-    game && (
-      <div class="js-only wrap flex items-center justify-end gap-3 pb-2">
-        <button type="button" id="toggle-3d" class="tool" aria-pressed="false" data-on={text.on} data-off={text.off} data-unavailable={text.unavailable}>
-          {text.off}
-        </button>
-      </div>
-    )
-  }
 </header>
 
 <script>
