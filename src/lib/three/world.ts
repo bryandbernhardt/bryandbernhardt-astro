@@ -187,12 +187,12 @@ export function envelope() {
   const body = box(1.5, 1, 0.1, C.paper);
   const side = (sign: number) => slab([[sign * 0.75, 0.5], [sign * 0.75, -0.5], [0, -0.02]], 0.02, C.paperShade, 0.05);
   const bottom = slab([[-0.75, -0.5], [0.75, -0.5], [0, -0.02]], 0.025, C.paperShade, 0.05);
-  const flap = slab([[-0.75, 0.5], [0.75, 0.5], [0, -0.2]], 0.03, C.paperLight, 0.07);
+  const flap = slab([[-0.75, 0.5], [0.75, 0.5], [0, -0.02]], 0.03, C.paperLight, 0.07);
   const seal = group(
     cylinder(0.15, 0.15, 0.05, C.wax, 0, 0, 0, 20),
     cylinder(0.105, 0.105, 0.03, C.waxDark, 0, 0.02, 0, 20),
   );
   seal.rotation.x = Math.PI / 2;
-  seal.position.set(0, -0.2, 0.13);
+  seal.position.set(0, -0.02, 0.13);
   return group(body, side(-1), side(1), bottom, flap, seal);
 }
