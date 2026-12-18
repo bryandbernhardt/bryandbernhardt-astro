@@ -27,7 +27,7 @@ Cada tarefa termina com `pnpm run check` e `pnpm run build` sem erros e com `gra
 - [x] **T6. Motor** (RF1, RF4, RNF3, RNF4)
   Renderer único, vistas, carregamento depois do conteúdo, pausa, fallbacks e botão de desligar.
 - [x] **T7. Hero da Oficina** (RF2)
-  Mesa, monitor, servidor, celular, cubos, arrasto e o segredo (caneca).
+  Mesa, monitor, servidor, celular, cubos, arrasto.
 - [x] **T8. Inventário de tecnologias** (RF2)
   Um cubo por item de `stackHighlights`, reagindo ao clique.
 - [x] **T9. Projetos e contato** (RF2)

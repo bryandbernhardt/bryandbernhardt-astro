@@ -40,7 +40,6 @@ const currentIds = ids[lang];
     <div class="stage">
       <canvas data-view="hero" tabindex="0" role="group" aria-label={text.sceneLabel}></canvas>
       <button type="button" id="say-hello" class="js-only stage-flat" aria-label={text.hello}>&lt;/&gt;</button>
-      <button type="button" id="find-secret" class="js-only stage-secret tool">{text.findSecret}</button>
       <p class="stage-hint" aria-hidden="true">{text.dragHint}</p>
     </div>
   </section>
@@ -161,7 +160,6 @@ const currentIds = ids[lang];
   }
   .stage canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
   .stage-flat { position: absolute; inset: 0; color: var(--primary); font: 700 4rem var(--font-display); }
-  .stage-secret { position: absolute; right: 10px; top: 10px; }
   .stage-hint {
     position: absolute; left: 10px; bottom: 10px; padding: 3px 8px; pointer-events: none;
     border: 2px solid var(--line); border-radius: 8px; background: var(--surface);
@@ -189,7 +187,6 @@ const currentIds = ids[lang];
 
   /* Sem 3D: formas estáticas no mesmo espaço. */
   html[data-3d='on'] .stage-flat { display: none; }
-  html[data-3d='on'] .stage-secret:not(:focus-visible) { clip-path: inset(50%); width: 1px; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden; }
   html:not([data-3d='on']) .stage canvas,
   html:not([data-3d='on']) .stage-hint { visibility: hidden; }
   html:not([data-3d='on']) .prize-canvas { background: var(--primary); clip-path: polygon(50% 18%, 78% 34%, 78% 66%, 50% 82%, 22% 66%, 22% 34%); }

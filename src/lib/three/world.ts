@@ -108,7 +108,7 @@ function claudeMascot() {
   });
 }
 
-/** Cena do topo: mesa, monitor, servidor, celular, logos em órbita, o mascote do Claude e a caneca (segredo). */
+/** Cena do topo: mesa, monitor, servidor, celular, logos em órbita e o mascote do Claude. */
 export function workshop(logos: Object3D[]) {
   const screen = group(box(1.5, 0.95, 0.1, C.dark), box(1.36, 0.82, 0.02, C.screen, 0, 0, 0.06));
   [[0.7, C.mint], [0.45, C.amber], [0.9, C.sky], [0.55, C.coral]].forEach(([width, color], i) =>
@@ -131,9 +131,6 @@ export function workshop(logos: Object3D[]) {
     });
   }));
 
-  const mug = place(group(cylinder(0.14, 0.12, 0.26, C.coral), ring(0.09, 0.03, C.coral, 0.15)), -1.15, -0.42, -0.7);
-  mug.name = 'secret';
-
   return group(
     cylinder(1.9, 1.6, 0.3, C.violet, 0, -0.75, 0, 8),
     box(2.1, 0.1, 1, C.wood, 0, -0.2, 0),
@@ -145,7 +142,6 @@ export function workshop(logos: Object3D[]) {
     place(claudeMascot(), -0.8, -0.15, 0, 0.65),
     place(phone(), 0.75, -0.06, 0.25, 0.5),
     place(rack, 1.35, 0.06, -0.5, 0.9),
-    mug,
     orbit,
   );
 }

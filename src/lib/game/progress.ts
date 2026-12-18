@@ -1,4 +1,4 @@
-export const ACHIEVEMENTS = ['hello', 'sheet', 'inventory', 'quest', 'secret', 'arrival'] as const;
+export const ACHIEVEMENTS = ['hello', 'sheet', 'inventory', 'quest', 'arrival'] as const;
 export type Achievement = (typeof ACHIEVEMENTS)[number];
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;

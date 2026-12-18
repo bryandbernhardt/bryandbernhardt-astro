@@ -67,13 +67,12 @@ Três protótipos do mesmo hero, para escolha no portão 2:
 | 2 | Ficha do personagem | Ver a seção Sobre |
 | 3 | Inventário | Clicar em 3 tecnologias |
 | 4 | Missão aceita | Abrir os detalhes de um projeto |
-| 5 | Segredo | Encontrar um elemento escondido (definido junto com o tema) |
-| 6 | Chegada | Ver a seção de contato |
+| 5 | Chegada | Ver a seção de contato |
 
 - Avisos discretos, que somem sozinhos, não cobrem botões nem roubam o foco, e são anunciados a leitores de tela.
 - Progresso salvo em `localStorage`, com opção de zerar.
 - Nenhum conteúdo fica bloqueado por conquista.
-- Com o 3D desligado, as conquistas que dependem de objetos (1, 3 e 5) têm um equivalente em HTML, para que 100% continue possível.
+- Com o 3D desligado, as conquistas que dependem de objetos (1 e 3) têm um equivalente em HTML, para que 100% continue possível.
 
 ### RF7. Idiomas
 - As rotas `/`, `/pt` e `/es` e a lógica atual de preferência de idioma continuam iguais.

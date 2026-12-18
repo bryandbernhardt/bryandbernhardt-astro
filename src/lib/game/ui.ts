@@ -59,7 +59,6 @@ async function loadEngine() {
   const { createEngine } = await import('../three/engine');
   return createEngine({
     onHello: () => unlock('hello'),
-    onSecret: () => unlock('secret'),
     hasArrived: () => progress.has('arrival'),
     onFail: () => {
       // Falha do aparelho não vira preferência salva.
@@ -112,7 +111,6 @@ else addEventListener('load', whenIdle, { once: true });
 
 /* ---------- interações em HTML (valem com e sem 3D) ---------- */
 byId('say-hello')!.addEventListener('click', () => unlock('hello'));
-byId('find-secret')!.addEventListener('click', () => unlock('secret'));
 byId('reset-progress')!.addEventListener('click', () => {
   progress.reset();
   paint();

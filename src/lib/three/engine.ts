@@ -3,7 +3,7 @@
  * e copiada para o canvas 2D no lugar, sem estourar o limite de contextos WebGL.
  */
 import {
-  DirectionalLight, Group, HemisphereLight, Mesh, PerspectiveCamera, Raycaster, Scene, Vector2, Vector3, WebGLRenderer,
+  DirectionalLight, Group, HemisphereLight, Mesh, PerspectiveCamera, Scene, WebGLRenderer,
   type Object3D,
 } from 'three';
 import { envelope, paintLogo, quests, techLogo, workshop, type Animated } from './world';
@@ -14,7 +14,6 @@ const HERO_LOGOS_SMALL = ['.NET', 'Angular', 'Azure'];
 
 interface Hooks {
   onHello(): void;
-  onSecret(): void;
   hasArrived(): boolean;
   onFail(): void;
 }
@@ -91,7 +90,6 @@ export function createEngine(hooks: Hooks) {
   let yaw = -0.35;
   let drag: { x: number; startX: number; startY: number } | undefined;
   const look = { x: 0, y: 0 };
-  const ray = new Raycaster();
 
   hero.addEventListener('pointerdown', (event) => {
     drag = { x: event.clientX, startX: event.clientX, startY: event.clientY };
@@ -110,15 +108,6 @@ export function createEngine(hooks: Hooks) {
     drag = undefined;
     if (!tap || !running) return;
     hooks.onHello();
-    const bounds = hero.getBoundingClientRect();
-    const view = views[0];
-    ray.setFromCamera(
-      new Vector2(((event.clientX - bounds.left) / bounds.width) * 2 - 1, -((event.clientY - bounds.top) / bounds.height) * 2 + 1),
-      view.camera,
-    );
-    const mug = view.scene.getObjectByName('secret');
-    /* Área de toque generosa em volta da caneca. */
-    if (mug && ray.ray.distanceToPoint(mug.getWorldPosition(new Vector3())) < 0.45) hooks.onSecret();
   });
   hero.addEventListener('keydown', (event) => {
     if (!running || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;

@@ -44,7 +44,7 @@ Ficha de jogo: HUD fixo no topo, blocos com borda grossa e sombra sólida, botõ
 
 ## 3. Tema escolhido
 
-**Oficina:** mesa com monitor, servidor, celular e cubos de tecnologia. O segredo é a caneca. Os temas espacial e RPG ficam só no protótipo.
+**Oficina:** mesa com monitor, servidor, celular e cubos de tecnologia. Os temas espacial e RPG ficam só no protótipo.
 
 ## 4. Medições locais (T11)
 

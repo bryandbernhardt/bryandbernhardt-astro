@@ -14,7 +14,7 @@ test('unlocks each achievement once and reports percent', () => {
   const progress = createProgress(memory());
   assert.equal(progress.unlock('hello'), true);
   assert.equal(progress.unlock('hello'), false);
-  assert.equal(progress.percent(), 17);
+  assert.equal(progress.percent(), 20);
   ACHIEVEMENTS.forEach((id) => progress.unlock(id));
   assert.equal(progress.percent(), 100);
 });
