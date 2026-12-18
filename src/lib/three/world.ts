@@ -8,7 +8,7 @@ import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 const C = {
   violet: 0x6a5cff, amber: 0xffb01f, mint: 0x2fc596, coral: 0xff6b5e, sky: 0x46b6ff, green: 0x57b55a,
   white: 0xf1f2ff, dark: 0x262a55, screen: 0x151833, grey: 0x8d93bd, wood: 0xa9713f,
-  claude: 0xd97757, ink: 0x1b1b1f, primary: 0x4534e0,
+  claude: 0xd97757, ink: 0x1b1b1f, paper: 0xfff8ea, paperShade: 0xf1e7d2, paperLight: 0xffffff, wax: 0x9b2c2c, waxDark: 0x7d2020,
 };
 /** Animação contínua opcional de um objeto, chamada a cada quadro. */
 export type Animated = (time: number) => void;
@@ -182,18 +182,17 @@ function slab(points: [number, number][], depth: number, color: number, z = 0, g
   return result;
 }
 
-/** Envelope aberto: aba atrás, carta saindo, bolso em V na frente e lacre. */
+/** Envelope fechado, em creme, com a aba em V e lacre de cera vermelho. */
 export function envelope() {
-  const back = box(1.5, 1, 0.1, C.primary);
-  const flap = slab([[-0.75, 0.5], [0.75, 0.5], [0, 1.08]], 0.06, C.violet, -0.06);
-  const letter = group(
-    box(1.2, 0.95, 0.03, C.white, 0, 0.18, 0.08, true),
-    box(0.7, 0.06, 0.02, C.mint, 0, 0.5, 0.1, true),
-    box(0.52, 0.06, 0.02, C.amber, 0, 0.35, 0.1, true),
-    box(0.3, 0.06, 0.02, C.sky, 0, 0.2, 0.1, true),
+  const body = box(1.5, 1, 0.1, C.paper);
+  const side = (sign: number) => slab([[sign * 0.75, 0.5], [sign * 0.75, -0.5], [0, -0.02]], 0.02, C.paperShade, 0.05);
+  const bottom = slab([[-0.75, -0.5], [0.75, -0.5], [0, -0.02]], 0.025, C.paperShade, 0.05);
+  const flap = slab([[-0.75, 0.5], [0.75, 0.5], [0, -0.2]], 0.03, C.paperLight, 0.07);
+  const seal = group(
+    cylinder(0.15, 0.15, 0.05, C.wax, 0, 0, 0, 20),
+    cylinder(0.105, 0.105, 0.03, C.waxDark, 0, 0.02, 0, 20),
   );
-  const pocket = slab([[-0.75, -0.5], [0.75, -0.5], [0.75, 0.5], [0, -0.06], [-0.75, 0.5]], 0.05, C.sky, 0.1);
-  const seal = mesh(new CylinderGeometry(0.15, 0.15, 0.06, 14), C.coral, 0, -0.08, 0.18);
   seal.rotation.x = Math.PI / 2;
-  return group(back, flap, letter, pocket, seal);
+  seal.position.set(0, -0.2, 0.13);
+  return group(body, side(-1), side(1), bottom, flap, seal);
 }
